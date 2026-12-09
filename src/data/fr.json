@@ -2,10 +2,10 @@
   "lang": "fr",
   "meta": {
     "title": "Brian Hirth",
-    "description": "CV de Brian Hirth"
+    "description": "Brian Hirth, Développeur React Native Senior · Expo · TypeScript"
   },
   "name": "Brian Hirth",
-  "role": "Développeur React Native",
+  "role": "Développeur React Native Senior",
   "photoAlt": "Brian Hirth",
   "languageToggleLabel": "Langue",
   "cv": {
@@ -13,106 +13,237 @@
     "href": "/CV_Brian_Hirth_FR.pdf"
   },
   "links": [
-    { "label": "GitHub", "icon": "bi-github", "href": "https://github.com/hirthbrian" },
-    { "label": "LinkedIn", "icon": "bi-linkedin", "href": "https://www.linkedin.com/in/brianohirth/" },
-    { "label": "E-mail", "icon": "bi-envelope-fill", "href": "mailto:brianhirth404@gmail.com" }
+    {
+      "label": "GitHub",
+      "icon": "bi-github",
+      "href": "https://github.com/hirthbrian"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "bi-linkedin",
+      "href": "https://www.linkedin.com/in/brianohirth/"
+    },
+    {
+      "label": "E-mail",
+      "icon": "bi-envelope-fill",
+      "href": "mailto:brianhirth404@gmail.com"
+    }
   ],
   "headings": {
     "about": "À propos",
     "experience": "Expérience professionnelle",
+    "internships": "Stages",
     "techStack": "Stack technique",
-    "softSkills": "Soft skills",
     "projects": "Projets",
     "education": "Formation",
     "languages": "Langues"
   },
   "about": [
-    "Bonjour ! Je suis développeur React Native basé à Strasbourg, avec plus de {years} ans d'expérience dans la création d'applications mobiles rapides, fonctionnelles et user-friendly.",
-    "Quand je ne code pas, vous me trouverez sûrement en train de planifier mon prochain voyage, de peaufiner mon matériel à café ou suspendu à un mur d'escalade. J'aime le code propre, le design réfléchi et un double espresso de temps en temps."
+    "Développeur mobile depuis bientôt 10 ans, dont plus de 6 ans en tant que Lead React Native, je conçois des applications iOS et Android avec React Native, Expo et TypeScript. Je suis aussi à l'aise côté web (React, Next.js) et côté back-end (Node.js, PostgreSQL).",
+    "Ce qui me tient à cœur : un code maintenable, une stack à jour, des tests fiables et des mises en production sans stress. J'utilise aussi le développement assisté par IA au quotidien, avec des consignes et des outils adaptés à chaque projet."
   ],
   "experience": [
     {
-      "company": "Sportyma",
-      "url": "https://www.sportyma.com/",
-      "period": "2023 - Aujourd'hui",
-      "location": "Strasbourg, France",
-      "roles": [
+      "company": "Choupidou",
+      "title": "Lead Développeur Mobile (bénévole)",
+      "period": "août 2025 - aujourd'hui",
+      "location": "Strasbourg · Télétravail",
+      "summary": "Choupidou est une application mobile associative qui permet aux soignants d'envoyer de courtes vidéos et des photos d'enfants hospitalisés à leurs familles. Je dirige le développement de l'application iOS et Android.",
+      "bullets": [
+        "Lancement de l'application, migration de React Native CLI vers Expo et Expo Router, et maintien sur la dernière stack (Expo SDK 57, React Native 0.85, TypeScript strict)",
+        "Capture et lecture de photos et vidéos dans l'application avec react-native-vision-camera, avec blocage des captures d'écran pour protéger des médias sensibles en contexte médical",
+        "Conception de la couche de données (TanStack Query, client API typé et validé avec Zod, stores Zustand) : authentification, onboarding, recherche et tri, profils des enfants et des services hospitaliers",
+        "Gestion de toute la chaîne de release : builds EAS, signature et scripts de release Android, CI avec lint et vérification des types sur chaque pull request"
+      ],
+      "note": "En production dans un hôpital partenaire, déploiement dans d'autres hôpitaux prévu en 2027.",
+      "apps": [
         {
-          "title": "Lead Développeur Mobile",
-          "bullets": [
-            "Modernisation de la stack et des dépendances, mise à niveau de React Native depuis des versions legacy vers la dernière version, et introduction d'une gestion moderne des states avec Zustand afin d'améliorer la maintenabilité et l'évolutivité.",
-            "Conception et mise en œuvre d'un framework complet de tests end-to-end avec Detox, couvrant les parcours utilisateurs critiques tels que l'authentification, la gestion des événements et les fonctionnalités sociales. Intégration avec les pipelines CI/CD Bitrise et Bitbucket Pipelines pour une livraison continue et une fiabilité optimale.",
-            "Livraison de fonctionnalités avancées, notamment messagerie en temps réel, gestion dynamique du calendrier et de l'agenda, gestion des médias (capture et traitement d'images/vidéos), notifications push et fonctionnalités riches de réseau social.",
-            "Amélioration des performances grâce à des techniques telles que le fractionnement stratégique du code, le chargement différé et la gestion optimisée des états/données à l'aide de React Query, memo, useCallback et d'un repository pattern sur mesure.",
-            "Pilotage d'une modernisation majeure du code, d'une architecture v2 legacy vers une structure v3 propre et modulaire, en appliquant les principes de l'Atomic Design pour améliorer l'expérience développeur et la réutilisabilité du code."
-          ]
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
         }
       ]
     },
     {
-      "company": "Perlego",
-      "url": "https://www.perlego.com/",
-      "period": "2019 - 2023",
-      "location": "Londres, Royaume-Uni & Kitchener, Canada",
-      "roles": [
+      "company": "Epsor",
+      "title": "Développeur Frontend (Web & Mobile)",
+      "period": "avr. 2026 - nov. 2026",
+      "location": "Paris · Télétravail",
+      "summary": "Epsor est une plateforme française d'épargne salariale et de retraite. J'ai développé des fonctionnalités pour son application web Next.js et son application mobile React Native (Expo), qui partagent une base de code commune dans un monorepo Turborepo.",
+      "bullets": [
+        "Développement de bout en bout du parcours d'arbitrage sur web et mobile : sélection des fonds, répartition, récapitulatif et confirmation",
+        "Développement du parcours de conseil financier : introduction par scénarios, prise de connaissance de l'indicateur de risque (SRI), navigation mobile et suivi analytique",
+        "Mise en place des Universal Links iOS et des App Links Android, de la spécification technique à l'implémentation",
+        "Montée de version de la plateforme vers Expo 57 et TypeScript 6",
+        "Rédaction de consignes AGENTS.md par package et d'un skill d'agent dédié à l'écriture de tests, pour encadrer le développement assisté par IA",
+        "Harmonisation des alias d'import dans le monorepo et correction des vulnérabilités des dépendances"
+      ],
+      "apps": [
         {
-          "title": "Lead Développeur Mobile",
-          "bullets": [
-            "Lancement de la première version de l'application sur l'App Store et le Google Play Store, puis direction de l'équipe pendant un an pour la publication de nouvelles fonctionnalités et mises à jour.",
-            "Refactoring et migration progressive du code vers les standards React modernes, y compris styled-components, TypeScript et les hooks.",
-            "Rôle clé dans la sortie du lecteur ePub et PDF, avec une amélioration continue des fonctionnalités demandées par les utilisateurs.",
-            "Fiabilité de l'application assurée en maintenant les dépendances à jour, en mettant à niveau React Native, en atteignant une couverture de tests de 85 % et en optimisant le pipeline CI/CD.",
-            "Développement et lancement en toute indépendance d'une fonctionnalité de scanner d'ISBN pour l'application. De plus, assistance aux utilisateurs et résolution des problèmes signalés afin d'améliorer l'expérience utilisateur."
-          ]
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1629379462"
         },
         {
-          "title": "Senior Développeur Mobile (Télétravail)",
-          "bullets": [
-            "Installation au Canada tout en continuant à travailler à distance pour Perlego, avec un focus sur l'amélioration du lecteur PDF de l'application mobile."
-          ]
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=fr.epsor"
+        }
+      ]
+    },
+    {
+      "company": "Sportyma",
+      "title": "Lead Développeur Mobile (React Native)",
+      "period": "mai 2023 - août 2025",
+      "location": "Strasbourg · Sur site",
+      "summary": "Lead mobile d'une application sociale sportive (5 000 utilisateurs, note 4,5+), au sein d'une équipe de 3 développeurs, avec une release toutes les deux semaines.",
+      "bullets": [
+        "Modernisation de la stack : migration de React Native depuis une version legacy vers la dernière version, et adoption de Zustand pour la gestion d'état",
+        "Mise en place des tests end-to-end avec Detox sur les parcours critiques (authentification, gestion d'événements, fonctionnalités sociales), intégrés à la CI/CD avec Bitrise et Bitbucket Pipelines",
+        "Développement de la messagerie temps réel, de l'agenda et du calendrier, de la capture et du traitement photo/vidéo, des notifications push et des fonctionnalités sociales",
+        "Amélioration des performances : lazy loading, découpage du code, gestion des données avec React Query, mémoïsation (memo, useCallback)"
+      ],
+      "note": "Sportyma a cessé son activité en 2025."
+    },
+    {
+      "company": "Perlego",
+      "url": "https://www.perlego.com/",
+      "title": "Lead Développeur Mobile (React Native)",
+      "period": "janv. 2019 - mars 2023",
+      "location": "Londres · Hybride",
+      "summary": "Perlego est une bibliothèque numérique de livres académiques et professionnels. Lead mobile de l'application iOS et Android (20 000 utilisateurs, note 4+), au sein d'une équipe de 6 développeurs, avec une release toutes les deux semaines.",
+      "bullets": [
+        "Lancement de l'application sur l'App Store et Google Play, puis pilotage des nouvelles fonctionnalités et des mises à jour pendant 4 ans",
+        "Refonte et migration du code vers les standards React actuels : TypeScript, hooks, styled-components",
+        "Développement et évolution du lecteur ePub et PDF selon les retours des utilisateurs",
+        "Fiabilité de l'application : dépendances et React Native à jour, 85 % de couverture de tests, optimisation de la CI/CD",
+        "Conception et mise en production en autonomie d'un scanner de codes-barres ISBN, et support utilisateur sur l'application"
+      ],
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1434892958"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
         }
       ]
     },
     {
       "company": "FrenchFounders",
       "url": "https://www.frenchfounders.com",
-      "period": "2016 - 2019",
-      "location": "New York, États-Unis",
-      "roles": [
+      "title": "Développeur Full Stack & React Native",
+      "period": "mai 2016 - oct. 2018",
+      "location": "New York",
+      "bullets": [
+        "Maintenance et évolution de la plateforme web Symfony : nouveaux modules et refonte graphique",
+        "Migration des templates d'e-mails vers MJML et formation de l'équipe marketing à leur utilisation",
+        "Développement de l'application iOS en Objective-C, puis migration de l'application vers React Native"
+      ]
+    }
+  ],
+  "internships": [
+    {
+      "title": "Stagiaire développeur .NET",
+      "company": "Conseil de l'Europe",
+      "period": "oct. 2015 - févr. 2016"
+    },
+    {
+      "title": "Stagiaire développeur",
+      "company": "Broadcasting Center Europe",
+      "period": "mars 2014 - août 2014"
+    },
+    {
+      "title": "Stagiaire développeur web",
+      "company": "Conseil de l'Europe",
+      "period": "juin 2012 - sept. 2012"
+    }
+  ],
+  "techStack": [
+    {
+      "group": "Mobile",
+      "items": [
+        "React Native",
+        "Expo",
+        "EAS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "React",
+        "Next.js",
+        "styled-components"
+      ]
+    },
+    {
+      "group": "Langages",
+      "items": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Back-end",
+      "items": [
+        "Node.js",
+        "PostgreSQL",
+        "API REST"
+      ]
+    },
+    {
+      "group": "Données & état",
+      "items": [
+        "TanStack Query",
+        "Zustand",
+        "Zod"
+      ]
+    },
+    {
+      "group": "Tests & outillage",
+      "items": [
+        "Jest",
+        "Detox",
+        "CI/CD",
+        "Bitrise",
+        "Bitbucket",
+        "Sentry",
+        "Turborepo"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Recetta",
+      "description": "Projet personnel : une application de recettes pour iOS et Android, qui fonctionne hors ligne et se synchronise avec un compte.",
+      "stack": "Stack : Expo, React Native, TypeScript, SQLite / Drizzle, API Node.js (Hono) et PostgreSQL, contrat d'API partagé en Zod, auto-hébergé avec Dokku.",
+      "apps": [
         {
-          "title": "Développeur Full Stack",
-          "bullets": [
-            "Gestion de la maintenance et de l'amélioration de la plateforme web de l'entreprise développée sous Symfony, introduction de nouveaux modules et mises à jour de conception afin d'améliorer les fonctionnalités et l'expérience utilisateur.",
-            "Migration des templates d'e-mails vers MJML, et formation de l'équipe marketing à l'utilisation du framework pour des campagnes plus efficaces.",
-            "Contribution au développement de l'application iOS en Objective-C, avant de faire passer l'application de l'entreprise en React Native pour un code plus simple et plus efficace.",
-            "Encadrement d'un stagiaire pour le développement d'une carte dynamique des événements de l'entreprise. Les dix-huit derniers mois, travail à temps plein en tant que développeur React Native pour faire avancer l'application mobile."
-          ]
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id6755297512"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.recetta.app"
         }
       ]
     }
   ],
-  "techStack": [
-    { "group": "Mobile", "items": ["React Native"] },
-    { "group": "Langages", "items": ["TypeScript", "Python"] }
-  ],
-  "softSkills": ["Leadership", "Gestion de projet", "Partage de connaissances", "Autonomie"],
-  "projects": [
+  "education": [
     {
-      "name": "Manga Reader",
-      "url": "https://github.com/hirthbrian/MangaReader",
-      "description": "Une application React Native pour consulter des informations et lire des mangas via l'API MangaDex."
-    },
-    {
-      "name": "Backlog de jeux vidéo",
-      "url": "https://github.com/hirthbrian/Backloggd",
-      "description": "Une application React Native inspirée de Backloggd, pour suivre l'état de ses jeux : à faire, en cours et terminés."
+      "degree": "Master en Informatique",
+      "school": "Epitech",
+      "period": "2011 - 2016"
     }
   ],
-  "education": [
-    { "degree": "Master en Informatique", "school": "Epitech", "period": "2011 - 2016" }
-  ],
   "languages": [
-    { "name": "Français", "level": "Langue maternelle" },
-    { "name": "Anglais", "level": "Bilingue" }
+    {
+      "name": "Français",
+      "level": "Langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "Capacité professionnelle complète"
+    }
   ]
 }

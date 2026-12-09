@@ -1,13 +1,12 @@
 ---
-import type en from '../data/en.json';
+import type { ResumeData } from '../data/types';
+import AppLinks from './AppLinks.astro';
 
 interface Props {
-	data: typeof en;
+	data: ResumeData;
 }
 
 const { data } = Astro.props;
-const yearsAtBuild = new Date().getFullYear() - 2016;
-const [aboutBefore, aboutAfter] = data.about[0].split('{years}');
 ---
 
 <div class="resume-wrapper mx-auto rounded-3">
@@ -43,8 +42,7 @@ const [aboutBefore, aboutAfter] = data.about[0].split('{years}');
 				<section class="resume-summary-section resume-section">
 					<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-person me-2"></i>{data.headings.about}</h2>
 					<div class="resume-summary-desc">
-						{aboutBefore}<span class="years-experience">{yearsAtBuild}</span>{aboutAfter}<br>
-						{data.about.slice(1).join(' ')}
+						{data.about.map((paragraph) => <p>{paragraph}</p>)}
 					</div>
 				</section>
 
@@ -56,25 +54,38 @@ const [aboutBefore, aboutAfter] = data.about[0].split('{years}');
 						{data.experience.map((job, i) => (
 							<article class:list={['resume-timeline-item position-relative', { 'pb-5': i < data.experience.length - 1 }]}>
 								<div class="resume-timeline-item-header mb-2">
-									<div class="resume-position-meta d-flex justify-content-between mb-1">
+									<div class="resume-position-meta d-flex justify-content-between gap-2 mb-1">
 										<div class="resume-position-time">{job.period} | {job.location}</div>
-										<div class="resume-company-name"><a href={job.url}>{job.company}</a></div>
+										<div class="resume-company-name">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</div>
 									</div>
-									<h3 class="resume-position-title mb-1">{job.roles[0].title}</h3>
+									<h3 class="resume-position-title mb-1">{job.title}</h3>
 								</div>
 								<div class="resume-timeline-item-desc">
-									{job.roles.map((role, r) => (
-										<>
-											{r > 0 && <h3 class="resume-position-title mb-1">{role.title}</h3>}
-											<ul class="resume-timeline-list">
-												{role.bullets.map((bullet) => <li>{bullet}</li>)}
-											</ul>
-										</>
-									))}
+									{job.summary && <p class="resume-job-summary">{job.summary}</p>}
+									<ul class="resume-timeline-list">
+										{job.bullets.map((bullet) => <li>{bullet}</li>)}
+									</ul>
+									{job.note && <p class="resume-job-note mb-0">{job.note}</p>}
+									{job.apps && <AppLinks apps={job.apps} />}
 								</div>
 							</article>
 						))}
 					</div>
+				</section>
+
+				<hr>
+
+				<section class="resume-internships-section resume-section mb-lg-0">
+					<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-mortarboard me-2"></i>{data.headings.internships}</h2>
+					<ul class="list-unstyled resume-internship-list mb-0">
+						{data.internships.map((internship) => (
+							<li>
+								<span class="resume-internship-title">{internship.title}</span>
+								<span class="resume-internship-company"> · {internship.company}</span>
+								<span class="resume-internship-period">{internship.period}</span>
+							</li>
+						))}
+					</ul>
 				</section>
 			</div>
 
@@ -94,21 +105,16 @@ const [aboutBefore, aboutAfter] = data.about[0].split('{years}');
 
 					<hr>
 
-					<section class="resume-skills-section resume-section">
-						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-person-gear me-2"></i>{data.headings.softSkills}</h2>
-						<ul class="list-inline mb-0">
-							{data.softSkills.map((skill) => <li class="list-inline-item"><span class="badge resume-skill-badge">{skill}</span></li>)}
-						</ul>
-					</section>
-
-					<hr>
-
 					<section class="resume-projects-section resume-section">
 						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-code-slash me-2"></i>{data.headings.projects}</h2>
 						{data.projects.map((project) => (
 							<div class="item">
-								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i><a href={project.url}>{project.name}</a></h3>
-								<div class="item-desc">{project.description}</div>
+								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i>{project.name}</h3>
+								<div class="item-desc">
+									<p class="mb-1">{project.description}</p>
+									<p class="resume-project-stack mb-0">{project.stack}</p>
+									<AppLinks apps={project.apps} />
+								</div>
 							</div>
 						))}
 					</section>
