@@ -1,0 +1,134 @@
+---
+import type { ResumeData } from '../data/types';
+import AppLinks from './AppLinks.astro';
+import Logo from './Logo.astro';
+import Section from './Section.astro';
+import '../styles/site.css';
+import '../styles/cv.css';
+
+interface Props {
+	data: ResumeData;
+}
+
+const { data } = Astro.props;
+const email = data.links.find((link) => link.href.startsWith('mailto:'));
+const linkedin = data.links.find((link) => link.href.includes('linkedin.com'));
+const tel = 'tel:' + data.phone.replace(/^0/, '+33').replace(/\s/g, '');
+const pick = (bullets: string[], keep?: number[]) => (keep ?? [0, 1]).map((i) => bullets[i]).filter(Boolean);
+---
+
+<!DOCTYPE html>
+<html lang={data.lang}>
+<head>
+	<meta charset="utf-8">
+	<meta name="robots" content="noindex">
+	<title>{data.name} – CV</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body class="cv-body">
+	<article class="cv">
+		<header class="cv-head">
+			<div>
+				<h1 class="name">{data.name}</h1>
+				<p class="cv-role">{data.role} · {data.location}</p>
+				<ul class="cv-contact">
+					{email && <li><a href={email.href}><i class="bi bi-envelope" aria-hidden="true"></i>{email.href.replace('mailto:', '')}</a></li>}
+					<li><a href={tel}><i class="bi bi-telephone" aria-hidden="true"></i>{data.phone}</a></li>
+					{linkedin && <li><a href={linkedin.href}><i class="bi bi-linkedin" aria-hidden="true"></i>{linkedin.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>}
+					<li><a href={`https://${data.site}${data.lang === 'fr' ? '/fr/' : '/'}`}><i class="bi bi-globe" aria-hidden="true"></i>{data.site}</a></li>
+				</ul>
+			</div>
+			<img class="cv-photo" src="/images/profile.jpg" alt={data.name} width="132" height="132">
+		</header>
+
+		<div class="cv-body-grid">
+			<div class="cv-main">
+				<Section heading={data.headings.about}>
+					<p class="prose">{data.about[0]}</p>
+				</Section>
+
+				<Section heading={data.headings.experience}>
+					<ol class="cv-jobs">
+						{data.experience.map((job) => (
+							<li class="entry">
+								<Logo src={job.logo} name={job.company} />
+								<div>
+									<div class="job-head">
+										<h3>{job.title}</h3>
+										<span class="num period">{job.period}</span>
+									</div>
+									<p class="job-where">{job.company}<span class="muted"> · {job.location}</span></p>
+									<div class="prose">
+										{job.summary && <p>{job.summary}</p>}
+										<ul>{pick(job.bullets, job.cvBullets).map((bullet) => <li>{bullet}</li>)}</ul>
+									</div>
+									{job.apps && <AppLinks apps={job.apps} />}
+								</div>
+							</li>
+						))}
+					</ol>
+				</Section>
+			</div>
+
+			<aside class="cv-side">
+				<Section heading={data.headings.techStack}>
+					<dl class="stack">
+						{data.techStack.map((group) => (
+							<div><dt>{group.group}</dt><dd>{group.items.join(' · ')}</dd></div>
+						))}
+					</dl>
+				</Section>
+
+				<Section heading={data.headings.projects}>
+					{data.projects.map((project) => (
+						<div class="with-logo">
+							<Logo src={project.logo} name={project.name} size="sm" />
+							<span>
+								<strong>{project.name}</strong>
+								<span class="muted">{project.description}</span>
+								<AppLinks apps={project.apps} />
+							</span>
+						</div>
+					))}
+				</Section>
+
+				<Section heading={data.headings.internships}>
+					<ul class="plain">
+						{data.internships.map((internship) => (
+							<li class="with-logo">
+								<Logo src={internship.logo} name={internship.company} size="sm" />
+								<span>
+									<strong>{internship.title}</strong>
+									<span class="muted">{internship.company} · <span class="num">{internship.period}</span></span>
+								</span>
+							</li>
+						))}
+					</ul>
+				</Section>
+
+				<Section heading={data.headings.education}>
+					<ul class="plain">
+						{data.education.map((entry) => (
+							<li class="with-logo">
+								<Logo src={entry.logo} name={entry.school} size="sm" />
+								<span>
+									<strong>{entry.degree}</strong>
+									<span class="muted">{entry.school} · <span class="num">{entry.period}</span></span>
+								</span>
+							</li>
+						))}
+					</ul>
+				</Section>
+
+				<Section heading={data.headings.languages}>
+					<ul class="plain">
+						{data.languages.map((language) => (
+							<li><strong>{language.name}</strong> <span class="muted">· {language.level}</span></li>
+						))}
+					</ul>
+				</Section>
+			</aside>
+		</div>
+	</article>
+</body>
+</html>
