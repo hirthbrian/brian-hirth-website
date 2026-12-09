@@ -8,6 +8,8 @@
   "name": "Brian Hirth",
   "role": "Senior React Native Engineer",
   "location": "Strasbourg, France",
+  "phone": "+33 6 78 47 52 28",
+  "site": "hirthbrian.com",
   "contactLabel": "Email me",
   "languageToggleLabel": "Language",
   "themeToggleLabel": "Dark mode",
@@ -60,7 +62,11 @@
           "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
         }
       ],
-      "logo": "/logos/choupidou.png"
+      "logo": "/logos/choupidou.png",
+      "cvBullets": [
+        0,
+        2
+      ]
     },
     {
       "company": "Epsor",
@@ -86,7 +92,11 @@
           "url": "https://play.google.com/store/apps/details?id=fr.epsor"
         }
       ],
-      "logo": "/logos/epsor.jpg"
+      "logo": "/logos/epsor.jpg",
+      "cvBullets": [
+        0,
+        4
+      ]
     },
     {
       "company": "Sportyma",
@@ -101,7 +111,11 @@
         "Improved performance with lazy loading, code splitting, React Query data management and memoization (memo, useCallback)"
       ],
       "note": "Sportyma closed down in 2025.",
-      "logo": "/logos/sportyma.jpg"
+      "logo": "/logos/sportyma.jpg",
+      "cvBullets": [
+        0,
+        1
+      ]
     },
     {
       "company": "Perlego",
@@ -127,7 +141,11 @@
           "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
         }
       ],
-      "logo": "/logos/perlego.jpg"
+      "logo": "/logos/perlego.jpg",
+      "cvBullets": [
+        0,
+        3
+      ]
     },
     {
       "company": "FrenchFounders",
@@ -140,7 +158,10 @@
         "Migrated email templates to MJML and trained the marketing team to use them",
         "Worked on the iOS app in Objective-C, then moved the app to React Native"
       ],
-      "logo": "/logos/frenchfounders.png"
+      "logo": "/logos/frenchfounders.png",
+      "cvBullets": [
+        2
+      ]
     }
   ],
   "internships": [

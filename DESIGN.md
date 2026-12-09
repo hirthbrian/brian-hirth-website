@@ -41,3 +41,7 @@ The site is a printed A4 CV lying on a desk: one white sheet on a cool grey grou
 ## Motion
 
 One moment: the sheet settles 10px into place on load (0.6s, expo ease-out). Off for reduced motion and on phones.
+
+## PDF CV
+
+`/cv/en/` and `/cv/fr/` (`src/components/CvSheet.astro`, `src/styles/cv.css`) render one A4 page in the same system: navy ink, Hanken Grotesk + Source Serif 4, small-caps section heads, logo tiles. The root font size (10.25px) scales the whole sheet; the main column holds About and experience, a 58mm side column holds stack, project, internships, education and languages. Not linked from the site and marked `noindex`.

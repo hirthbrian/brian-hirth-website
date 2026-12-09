@@ -1,0 +1,57 @@
+/* One A4 page. Everything on the site is sized in rem, so the root size scales the whole sheet. */
+@page { size: A4; margin: 0; }
+html { font-size: 10.25px; }
+.cv-body { background: var(--desk); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cv {
+	width: 210mm;
+	height: 297mm;
+	margin: 0 auto;
+	padding: 10mm 12mm 9mm;
+	background: var(--paper);
+	overflow: hidden;
+}
+@media print { .cv-body { background: none; } }
+
+.cv-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2rem;
+	padding-bottom: 1.1rem;
+	margin-bottom: 1.4rem;
+	border-bottom: 2px solid var(--rule-strong);
+}
+.cv .name { font-size: 3.2rem; }
+.cv-role { color: var(--ink); font-weight: 600; font-size: 1.3rem; margin-top: .4rem; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .7rem; font-size: 1.05rem; }
+.cv-contact a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+.cv-contact .bi { color: var(--muted); }
+.cv-photo { width: 25mm; height: 25mm; border-radius: 50%; object-fit: cover; flex: none; }
+
+.cv-body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 58mm; gap: 2.2rem; }
+.cv-main, .cv-side { display: flex; flex-direction: column; gap: 1.15rem; }
+.cv .section h2 { margin-bottom: .7rem; padding-bottom: .45rem; }
+
+.cv .prose { font-size: 1.06rem; line-height: 1.4; max-width: none; }
+.cv .prose p + ul { margin-top: .35rem; }
+.cv .prose ul { gap: .2rem; }
+
+.cv-jobs { display: flex; flex-direction: column; gap: .9rem; }
+.cv .entry { grid-template-columns: 2.4rem minmax(0, 1fr); gap: .9rem; }
+.cv .logo { width: 2.4rem; height: 2.4rem; border-radius: .55rem; }
+.cv .logo-sm { width: 1.7rem; height: 1.7rem; border-radius: .4rem; }
+.cv .job-head h3 { font-size: 1.22rem; }
+.cv .period { font-size: 1rem; }
+.cv .job-where { font-size: 1.05rem; margin: .05rem 0 .35rem; }
+.cv .app-links { margin-top: .35rem; font-size: 1rem; gap: .2rem 1rem; }
+
+.cv-side { font-size: 1.05rem; }
+.cv .stack { gap: .5rem; font-size: 1.05rem; }
+.cv .stack dt { font-size: .98rem; }
+.cv .plain { gap: .55rem; font-size: 1.05rem; }
+.cv .with-logo { gap: .6rem; }
+.cv .with-logo > span { line-height: 1.35; }
+.cv-side .with-logo .app-links { margin-top: .25rem; }
+
+/* The site's phone rules can match the print viewport; the sheet keeps its desktop rows. */
+.cv .job-head { flex-direction: row; gap: 1rem; }

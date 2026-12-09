@@ -1,0 +1,18 @@
+---
+// Print-only A4 CV, one per language. scripts/build-cv.mjs prints these to public/CV_Brian_Hirth_*.pdf.
+import CvSheet from '../../components/CvSheet.astro';
+import en from '../../data/en.json';
+import fr from '../../data/fr.json';
+import type { ResumeData } from '../../data/types';
+
+export function getStaticPaths() {
+	return [
+		{ params: { lang: 'en' }, props: { data: en as ResumeData } },
+		{ params: { lang: 'fr' }, props: { data: fr as ResumeData } },
+	];
+}
+
+const { data } = Astro.props;
+---
+
+<CvSheet data={data} />

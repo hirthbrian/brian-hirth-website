@@ -34,7 +34,7 @@ Almost 10 years of mobile development, 6+ as Lead React Native Engineer, with ap
 - Content lives in `src/data/en.json` and `src/data/fr.json` (types in `src/data/types.ts`). Their source of truth is `/Users/brian/Documents/linkedin-profile/profile.md`.
 - One page per language, no other routes.
 - Sections: About, Work Experience (with App Store / Google Play links), Internships, Tech Stack, Projects, Education, Languages.
-- The PDF CVs in `public/` are outdated and not maintained for now.
+- One-page PDF CVs (`public/CV_Brian_Hirth_EN.pdf` / `_FR.pdf`) are generated from the same JSON by `npm run cv` (needs Google Chrome). Rerun it and commit the PDFs after any content change. Which bullets each job keeps on the CV is set by `cvBullets`; the phone number appears only on the CV.
 
 ## Brand Commitments
 

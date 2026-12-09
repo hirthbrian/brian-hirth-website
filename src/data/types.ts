@@ -9,6 +9,9 @@ export interface ResumeData {
 	name: string;
 	role: string;
 	location: string;
+	/** Shown on the PDF CV only. */
+	phone: string;
+	site: string;
 	contactLabel: string;
 	languageToggleLabel: string;
 	themeToggleLabel: string;
@@ -35,6 +38,8 @@ export interface ResumeData {
 		note?: string;
 		apps?: AppLink[];
 		logo?: string;
+		/** Indices into bullets kept on the one-page PDF CV (default: first two). */
+		cvBullets?: number[];
 	}[];
 	internships: { title: string; company: string; period: string; logo?: string }[];
 	techStack: { group: string; items: string[] }[];
