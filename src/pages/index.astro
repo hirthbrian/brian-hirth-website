@@ -1,0 +1,61 @@
+---
+import Resume from '../components/Resume.astro';
+import en from '../data/en.json';
+import fr from '../data/fr.json';
+import '../styles/shine.scss';
+
+const meta = { en: en.meta, fr: fr.meta };
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{en.meta.title}</title>
+	<meta name="description" content={en.meta.description}>
+	<meta name="author" content="Brian Hirth">
+	<link rel="icon" href="/favicon.ico">
+
+	<!-- Pick the language before first paint: ?lang= wins, then the saved choice, else English. -->
+	<script is:inline>
+		(function () {
+			var lang = new URLSearchParams(location.search).get('lang');
+			try { lang = lang || localStorage.getItem('lang'); } catch (e) {}
+			document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+		})();
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="light-mode">
+	<main class="container-fluid px-3 px-md-4">
+		<div class="lang-block" data-lang="en" lang="en"><Resume data={en} /></div>
+		<div class="lang-block" data-lang="fr" lang="fr"><Resume data={fr} /></div>
+	</main>
+
+	<script is:inline define:vars={{ meta }}>
+		var years = new Date().getFullYear() - 2016;
+		document.querySelectorAll('.years-experience').forEach(function (el) { el.textContent = years; });
+
+		function setLang(lang) {
+			document.documentElement.lang = lang;
+			document.title = meta[lang].title;
+			document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].description);
+			try { localStorage.setItem('lang', lang); } catch (e) {}
+		}
+
+		setLang(document.documentElement.lang);
+		document.querySelectorAll('[data-set-lang]').forEach(function (button) {
+			button.addEventListener('click', function () {
+				setLang(button.getAttribute('data-set-lang'));
+				var current = document.querySelector('.lang-block[data-lang="' + document.documentElement.lang + '"] [data-set-lang="' + document.documentElement.lang + '"]');
+				if (current) current.focus();
+			});
+		});
+	</script>
+</body>
+</html>
