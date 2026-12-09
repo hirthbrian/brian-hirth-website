@@ -1,0 +1,118 @@
+{
+  "lang": "fr",
+  "meta": {
+    "title": "Brian Hirth",
+    "description": "CV de Brian Hirth"
+  },
+  "name": "Brian Hirth",
+  "role": "Développeur React Native",
+  "photoAlt": "Brian Hirth",
+  "languageToggleLabel": "Langue",
+  "cv": {
+    "label": "Télécharger le CV",
+    "href": "/CV_Brian_Hirth_FR.pdf"
+  },
+  "links": [
+    { "label": "GitHub", "icon": "bi-github", "href": "https://github.com/hirthbrian" },
+    { "label": "LinkedIn", "icon": "bi-linkedin", "href": "https://www.linkedin.com/in/brianohirth/" },
+    { "label": "E-mail", "icon": "bi-envelope-fill", "href": "mailto:brianhirth404@gmail.com" }
+  ],
+  "headings": {
+    "about": "À propos",
+    "experience": "Expérience professionnelle",
+    "techStack": "Stack technique",
+    "softSkills": "Soft skills",
+    "projects": "Projets",
+    "education": "Formation",
+    "languages": "Langues"
+  },
+  "about": [
+    "Bonjour ! Je suis développeur React Native basé à Strasbourg, avec plus de {years} ans d'expérience dans la création d'applications mobiles rapides, fonctionnelles et user-friendly.",
+    "Quand je ne code pas, vous me trouverez sûrement en train de planifier mon prochain voyage, de peaufiner mon matériel à café ou suspendu à un mur d'escalade. J'aime le code propre, le design réfléchi et un double espresso de temps en temps."
+  ],
+  "experience": [
+    {
+      "company": "Sportyma",
+      "url": "https://www.sportyma.com/",
+      "period": "2023 - Aujourd'hui",
+      "location": "Strasbourg, France",
+      "roles": [
+        {
+          "title": "Lead Développeur Mobile",
+          "bullets": [
+            "Modernisation de la stack et des dépendances, mise à niveau de React Native depuis des versions legacy vers la dernière version, et introduction d'une gestion moderne des states avec Zustand afin d'améliorer la maintenabilité et l'évolutivité.",
+            "Conception et mise en œuvre d'un framework complet de tests end-to-end avec Detox, couvrant les parcours utilisateurs critiques tels que l'authentification, la gestion des événements et les fonctionnalités sociales. Intégration avec les pipelines CI/CD Bitrise et Bitbucket Pipelines pour une livraison continue et une fiabilité optimale.",
+            "Livraison de fonctionnalités avancées, notamment messagerie en temps réel, gestion dynamique du calendrier et de l'agenda, gestion des médias (capture et traitement d'images/vidéos), notifications push et fonctionnalités riches de réseau social.",
+            "Amélioration des performances grâce à des techniques telles que le fractionnement stratégique du code, le chargement différé et la gestion optimisée des états/données à l'aide de React Query, memo, useCallback et d'un repository pattern sur mesure.",
+            "Pilotage d'une modernisation majeure du code, d'une architecture v2 legacy vers une structure v3 propre et modulaire, en appliquant les principes de l'Atomic Design pour améliorer l'expérience développeur et la réutilisabilité du code."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Perlego",
+      "url": "https://www.perlego.com/",
+      "period": "2019 - 2023",
+      "location": "Londres, Royaume-Uni & Kitchener, Canada",
+      "roles": [
+        {
+          "title": "Lead Développeur Mobile",
+          "bullets": [
+            "Lancement de la première version de l'application sur l'App Store et le Google Play Store, puis direction de l'équipe pendant un an pour la publication de nouvelles fonctionnalités et mises à jour.",
+            "Refactoring et migration progressive du code vers les standards React modernes, y compris styled-components, TypeScript et les hooks.",
+            "Rôle clé dans la sortie du lecteur ePub et PDF, avec une amélioration continue des fonctionnalités demandées par les utilisateurs.",
+            "Fiabilité de l'application assurée en maintenant les dépendances à jour, en mettant à niveau React Native, en atteignant une couverture de tests de 85 % et en optimisant le pipeline CI/CD.",
+            "Développement et lancement en toute indépendance d'une fonctionnalité de scanner d'ISBN pour l'application. De plus, assistance aux utilisateurs et résolution des problèmes signalés afin d'améliorer l'expérience utilisateur."
+          ]
+        },
+        {
+          "title": "Senior Développeur Mobile (Télétravail)",
+          "bullets": [
+            "Installation au Canada tout en continuant à travailler à distance pour Perlego, avec un focus sur l'amélioration du lecteur PDF de l'application mobile."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "FrenchFounders",
+      "url": "https://www.frenchfounders.com",
+      "period": "2016 - 2019",
+      "location": "New York, États-Unis",
+      "roles": [
+        {
+          "title": "Développeur Full Stack",
+          "bullets": [
+            "Gestion de la maintenance et de l'amélioration de la plateforme web de l'entreprise développée sous Symfony, introduction de nouveaux modules et mises à jour de conception afin d'améliorer les fonctionnalités et l'expérience utilisateur.",
+            "Migration des templates d'e-mails vers MJML, et formation de l'équipe marketing à l'utilisation du framework pour des campagnes plus efficaces.",
+            "Contribution au développement de l'application iOS en Objective-C, avant de faire passer l'application de l'entreprise en React Native pour un code plus simple et plus efficace.",
+            "Encadrement d'un stagiaire pour le développement d'une carte dynamique des événements de l'entreprise. Les dix-huit derniers mois, travail à temps plein en tant que développeur React Native pour faire avancer l'application mobile."
+          ]
+        }
+      ]
+    }
+  ],
+  "techStack": [
+    { "group": "Mobile", "items": ["React Native"] },
+    { "group": "Langages", "items": ["TypeScript", "Python"] }
+  ],
+  "softSkills": ["Leadership", "Gestion de projet", "Partage de connaissances", "Autonomie"],
+  "projects": [
+    {
+      "name": "Manga Reader",
+      "url": "https://github.com/hirthbrian/MangaReader",
+      "description": "Une application React Native pour consulter des informations et lire des mangas via l'API MangaDex."
+    },
+    {
+      "name": "Backlog de jeux vidéo",
+      "url": "https://github.com/hirthbrian/Backloggd",
+      "description": "Une application React Native inspirée de Backloggd, pour suivre l'état de ses jeux : à faire, en cours et terminés."
+    }
+  ],
+  "education": [
+    { "degree": "Master en Informatique", "school": "Epitech", "period": "2011 - 2016" }
+  ],
+  "languages": [
+    { "name": "Français", "level": "Langue maternelle" },
+    { "name": "Anglais", "level": "Bilingue" }
+  ]
+}
