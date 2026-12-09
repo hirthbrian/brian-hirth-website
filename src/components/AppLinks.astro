@@ -11,10 +11,8 @@ const stores = {
 };
 ---
 
-<ul class="resume-app-links list-inline mb-0">
+<ul class="app-links">
 	{Astro.props.apps.map((app) => (
-		<li class="list-inline-item">
-			<a href={app.url}><i class={`bi ${stores[app.store].icon} me-1`}></i>{stores[app.store].label}</a>
-		</li>
+		<li><a href={app.url}><i class={`bi ${stores[app.store].icon}`} aria-hidden="true"></i>{stores[app.store].label}</a></li>
 	))}
 </ul>

@@ -1,21 +1,21 @@
 {
   "lang": "fr",
   "meta": {
-    "description": "Brian Hirth, Développeur React Native Senior · Expo · TypeScript"
+    "title": "Brian Hirth – Développeur React Native Senior, Strasbourg",
+    "description": "Brian Hirth, développeur React Native senior à Strasbourg. Près de 10 ans d'expérience sur des apps iOS et Android avec React Native, Expo et TypeScript.",
+    "ogImage": "/og-fr.png"
   },
   "name": "Brian Hirth",
   "role": "Développeur React Native Senior",
+  "location": "Strasbourg, France",
+  "contactLabel": "Me contacter",
   "languageToggleLabel": "Langue",
+  "themeToggleLabel": "Mode sombre",
   "cv": {
     "label": "Télécharger le CV",
     "href": "/CV_Brian_Hirth_FR.pdf"
   },
   "links": [
-    {
-      "label": "GitHub",
-      "icon": "bi-github",
-      "href": "https://github.com/hirthbrian"
-    },
     {
       "label": "LinkedIn",
       "icon": "bi-linkedin",

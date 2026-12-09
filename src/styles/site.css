@@ -1,0 +1,246 @@
+/* Fonts (self-hosted). Hanken Grotesk is variable: one file per subset covers every weight. */
+@font-face {
+	font-family: "Hanken Grotesk";
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Hanken Grotesk";
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/source-serif-4-400-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/source-serif-4-400-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/source-serif-4-400-italic-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/source-serif-4-400-italic-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+	--desk: #e4e4e0;
+	--paper: #ffffff;
+	--ink: #1b2a3a;          /* navy: name, headings, rules, the button */
+	--ink-hover: #2c4560;
+	--text: #2e3338;         /* graphite body text */
+	--muted: #5f666d;
+	--rule: #d5d8dc;
+	--rule-strong: #1b2a3a;
+	--shadow: 0 1px 2px rgb(27 42 58 / .08), 0 12px 32px -8px rgb(27 42 58 / .18);
+	--sans: "Hanken Grotesk", system-ui, sans-serif;
+	--serif: "Source Serif 4", Georgia, serif;
+	--sheet-pad: clamp(1.25rem, 5vw, 4rem);
+	color-scheme: light;
+}
+
+/* Dark: the same sheet under a desk lamp at night. Ink turns pale, navy stays in the ground. */
+:root[data-theme="dark"] {
+	--desk: #0e1319;
+	--paper: #18202a;
+	--ink: #e4eaf1;
+	--ink-hover: #ffffff;
+	--text: #c3cbd4;
+	--muted: #8e98a3;
+	--rule: #2e3946;
+	--rule-strong: #e4eaf1;
+	--shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -8px rgb(0 0 0 / .5);
+	color-scheme: dark;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--desk);
+	color: var(--text);
+	font: 400 1rem/1.55 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--ink); color: var(--paper); }
+strong { font-weight: 600; color: var(--ink); }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* The desk and the sheet */
+.desk { padding: clamp(0rem, 4vw, 3.5rem) clamp(0rem, 3vw, 2rem); }
+.sheet {
+	max-width: 62rem;
+	margin: 0 auto;
+	background: var(--paper);
+	padding: var(--sheet-pad);
+	box-shadow: var(--shadow);
+	animation: settle .6s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes settle { from { transform: translateY(10px); box-shadow: 0 1px 2px rgb(27 42 58 / .04), 0 24px 48px -12px rgb(27 42 58 / .1); } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+
+/* Head: name and language switch */
+.sheet-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-bottom: 1.5rem;
+	margin-bottom: 2rem;
+	border-bottom: 2px solid var(--rule-strong);
+}
+.name {
+	color: var(--ink);
+	font: 700 clamp(2.25rem, 6vw, 3.75rem)/1 var(--sans);
+	letter-spacing: -.03em;
+}
+.head-controls { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; }
+.lang-switch { display: flex; gap: .125rem; }
+.theme-toggle { font-size: .9rem; line-height: 1; padding: .35rem .45rem; }
+.theme-toggle .bi-sun, [data-theme="dark"] .theme-toggle .bi-moon { display: none; }
+[data-theme="dark"] .theme-toggle .bi-sun { display: inline; }
+.lang-switch a, .theme-toggle {
+	font: 600 .75rem/1 var(--sans);
+	letter-spacing: .08em;
+	color: var(--muted);
+	background: none;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	padding: .4rem .5rem;
+	cursor: pointer;
+}
+.lang-switch a:hover, .theme-toggle:hover { color: var(--ink); border-color: var(--rule); }
+.lang-switch a { display: block; text-decoration: none; }
+.lang-switch a[aria-current="page"] { color: var(--ink); border-color: var(--rule); cursor: default; }
+
+/* Two columns */
+.sheet-body {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+	gap: 3.5rem;
+}
+.side { display: flex; flex-direction: column; gap: 1.75rem; }
+.main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+/* Identity block */
+.identity { display: flex; flex-direction: column; gap: 1rem; }
+.photo { width: 8.25rem; height: 8.25rem; border-radius: 50%; object-fit: cover; }
+.role { color: var(--ink); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; }
+.location { color: var(--muted); font-size: .9375rem; }
+
+.contact {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+	align-self: flex-start;
+	background: var(--ink);
+	color: var(--paper);
+	font-weight: 600;
+	text-decoration: none;
+	padding: .7rem 1.25rem;
+	border-radius: 6px;
+	transition: background-color .2s ease-out;
+}
+.contact:hover { background: var(--ink-hover); }
+
+.side-links { display: flex; flex-direction: column; gap: .4rem; font-size: .9375rem; }
+.side-links a, .app-links a { display: inline-flex; align-items: center; gap: .5rem; }
+.side-links .bi, .app-links .bi { font-size: .9em; color: var(--muted); }
+
+/* Section heads: tracked small caps over a hairline */
+.section h2 {
+	color: var(--ink);
+	font: 700 .75rem/1 var(--sans);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	padding-bottom: .6rem;
+	margin-bottom: 1rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+/* Sidebar lists */
+.stack { display: flex; flex-direction: column; gap: .75rem; font-size: .9375rem; }
+.stack dt { color: var(--ink); font-weight: 600; font-size: .8125rem; }
+.stack dd { color: var(--text); line-height: 1.45; }
+.plain { display: flex; flex-direction: column; gap: .6rem; font-size: .9375rem; }
+.side .plain li { display: flex; flex-direction: column; line-height: 1.4; }
+
+/* Reading text */
+.prose { font: 400 1.0625rem/1.6 var(--serif); color: var(--text); max-width: 68ch; }
+.prose p + p, .prose p + ul, .prose ul + p { margin-top: .75rem; }
+.prose ul { display: flex; flex-direction: column; gap: .4rem; }
+.prose li { position: relative; padding-left: 1.1rem; }
+.prose li::before { content: ""; position: absolute; left: .1rem; top: .7em; width: .35rem; height: 1px; background: var(--ink); }
+.prose .note { font-style: italic; color: var(--muted); }
+
+/* Jobs */
+.jobs { display: flex; flex-direction: column; }
+.job + .job { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.job-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.job-head h3 { color: var(--ink); font: 650 1.1875rem/1.3 var(--sans); letter-spacing: -.01em; }
+.period { flex: none; color: var(--muted); font-size: .875rem; }
+.job-where { font-size: .9375rem; margin: .2rem 0 .75rem; }
+.job-where a { font-weight: 600; }
+
+.app-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .9rem; font-size: .875rem; font-weight: 500; }
+
+/* Internships */
+.internships li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+
+/* Phones: one column, the sheet goes edge to edge */
+@media (max-width: 47.99rem) {
+	.desk { padding: 0; }
+	.sheet { box-shadow: none; animation: none; }
+	/* Contact first, then the reading column, then the sidebar lists */
+	.sheet-body { display: flex; flex-direction: column; gap: 1.5rem; }
+	.side { display: contents; }
+	.main { order: 1; margin-top: 1rem; }
+	.side > .section { order: 2; margin-top: 1rem; }
+	.identity { flex-direction: row; align-items: center; }
+	.photo { width: 5.5rem; height: 5.5rem; }
+	.side-links { flex-direction: row; flex-wrap: wrap; gap: .5rem 1.25rem; }
+	.contact { align-self: stretch; }
+	.job-head, .internships li { flex-direction: column; gap: .1rem; }
+}
+
+/* Print: the sheet becomes the page */
+@media print {
+	@page { margin: 14mm; }
+	:root { --paper: #fff; --ink: #1b2a3a; --text: #2e3338; --muted: #5f666d; --rule: #d5d8dc; --rule-strong: #1b2a3a; }
+	body { background: none; }
+	.desk { padding: 0; }
+	.sheet { box-shadow: none; padding: 0; max-width: none; animation: none; }
+	.head-controls { display: none; }
+	.contact { background: none; color: var(--ink); padding: 0; }
+	.job { break-inside: avoid; }
+}

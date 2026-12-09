@@ -8,9 +8,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "bootstrap": "5.3.9",
-    "sass": "^1.109.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "wrangler": "^4.172.1"

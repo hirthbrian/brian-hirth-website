@@ -1,0 +1,104 @@
+---
+import Resume from '../components/Resume.astro';
+import type { ResumeData } from '../data/types';
+import '../styles/site.css';
+
+interface Props {
+	data: ResumeData;
+}
+
+const { data } = Astro.props;
+const site = Astro.site!;
+const paths = { en: '/', fr: '/fr/' };
+const canonical = new URL(paths[data.lang], site).href;
+const ogImage = new URL(data.meta.ogImage, site).href;
+const linkedin = data.links.find((link) => link.href.includes('linkedin.com'));
+
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: data.name,
+	jobTitle: data.role,
+	url: canonical,
+	image: new URL('/images/profile.jpg', site).href,
+	address: { '@type': 'PostalAddress', addressLocality: 'Strasbourg', addressCountry: 'FR' },
+	sameAs: linkedin ? [linkedin.href] : [],
+	knowsLanguage: ['fr', 'en'],
+	knowsAbout: data.techStack.flatMap((group) => group.items),
+	alumniOf: data.education.map((entry) => ({ '@type': 'EducationalOrganization', name: entry.school })),
+};
+---
+
+<!DOCTYPE html>
+<html lang={data.lang}>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{data.meta.title}</title>
+	<meta name="description" content={data.meta.description}>
+	<meta name="author" content={data.name}>
+	<link rel="canonical" href={canonical}>
+	<link rel="alternate" hreflang="en" href={new URL(paths.en, site).href}>
+	<link rel="alternate" hreflang="fr" href={new URL(paths.fr, site).href}>
+	<link rel="alternate" hreflang="x-default" href={new URL(paths.en, site).href}>
+	<link rel="icon" href="/favicon.ico">
+
+	<meta property="og:type" content="profile">
+	<meta property="og:title" content={data.meta.title}>
+	<meta property="og:description" content={data.meta.description}>
+	<meta property="og:url" content={canonical}>
+	<meta property="og:image" content={ogImage}>
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:locale" content={data.lang === 'fr' ? 'fr_FR' : 'en_US'}>
+	<meta property="og:locale:alternate" content={data.lang === 'fr' ? 'en_US' : 'fr_FR'}>
+	<meta name="twitter:card" content="summary_large_image">
+
+	<script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+	<!-- Before first paint: send a returning French visitor (or an old ?lang=fr link) to /fr/, and pick the theme. -->
+	<script is:inline define:vars={{ lang: data.lang }}>
+		(function () {
+			if (lang === 'en') {
+				var wanted = new URLSearchParams(location.search).get('lang');
+				try { wanted = wanted || localStorage.getItem('lang'); } catch (e) {}
+				if (wanted === 'fr') location.replace('/fr/');
+			}
+			var theme;
+			try { theme = localStorage.getItem('theme'); } catch (e) {}
+			if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			document.documentElement.dataset.theme = theme;
+		})();
+	</script>
+
+	<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+	<main class="desk">
+		<Resume data={data} />
+	</main>
+
+	<script is:inline>
+		document.querySelectorAll('[data-set-lang]').forEach(function (link) {
+			link.addEventListener('click', function () {
+				try { localStorage.setItem('lang', link.getAttribute('data-set-lang')); } catch (e) {}
+			});
+		});
+
+		function showTheme(theme) {
+			document.documentElement.dataset.theme = theme;
+			document.querySelector('[data-toggle-theme]').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+		}
+
+		showTheme(document.documentElement.dataset.theme);
+		document.querySelector('[data-toggle-theme]').addEventListener('click', function () {
+			var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			showTheme(theme);
+			try { localStorage.setItem('theme', theme); } catch (e) {}
+		});
+	</script>
+</body>
+</html>
