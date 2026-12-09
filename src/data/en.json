@@ -1,12 +1,10 @@
 {
   "lang": "en",
   "meta": {
-    "title": "Brian Hirth",
     "description": "Brian Hirth, Senior React Native Engineer · Expo · TypeScript"
   },
   "name": "Brian Hirth",
   "role": "Senior React Native Engineer",
-  "photoAlt": "Brian Hirth",
   "languageToggleLabel": "Language",
   "cv": {
     "label": "Download CV",

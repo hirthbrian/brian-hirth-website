@@ -1,0 +1,14 @@
+---
+interface Props {
+	heading: string;
+	icon: string;
+	class?: string;
+}
+
+const { heading, icon, class: className } = Astro.props;
+---
+
+<section class:list={['resume-section', className]}>
+	<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class={`resume-section-heading-icon bi ${icon} me-2`}></i>{heading}</h2>
+	<slot />
+</section>

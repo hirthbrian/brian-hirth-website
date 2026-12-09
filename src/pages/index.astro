@@ -7,7 +7,7 @@ import '../styles/shine.scss';
 
 const en = enJson as ResumeData;
 const fr = frJson as ResumeData;
-const meta = { en: en.meta, fr: fr.meta };
+const descriptions = { en: en.meta.description, fr: fr.meta.description };
 ---
 
 <!DOCTYPE html>
@@ -15,7 +15,7 @@ const meta = { en: en.meta, fr: fr.meta };
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>{en.meta.title}</title>
+	<title>Brian Hirth</title>
 	<meta name="description" content={en.meta.description}>
 	<meta name="author" content="Brian Hirth">
 	<link rel="icon" href="/favicon.ico">
@@ -30,30 +30,29 @@ const meta = { en: en.meta, fr: fr.meta };
 	</script>
 
 	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
-<body class="light-mode">
+<body>
 	<main class="container-fluid px-3 px-md-4">
 		<div class="lang-block" data-lang="en" lang="en"><Resume data={en} /></div>
 		<div class="lang-block" data-lang="fr" lang="fr"><Resume data={fr} /></div>
 	</main>
 
-	<script is:inline define:vars={{ meta }}>
-		function setLang(lang) {
+	<script is:inline define:vars={{ descriptions }}>
+		function showLang(lang) {
 			document.documentElement.lang = lang;
-			document.title = meta[lang].title;
-			document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].description);
-			try { localStorage.setItem('lang', lang); } catch (e) {}
+			document.querySelector('meta[name="description"]').setAttribute('content', descriptions[lang]);
 		}
 
-		setLang(document.documentElement.lang);
+		showLang(document.documentElement.lang);
 		document.querySelectorAll('[data-set-lang]').forEach(function (button) {
 			button.addEventListener('click', function () {
-				setLang(button.getAttribute('data-set-lang'));
-				var current = document.querySelector('.lang-block[data-lang="' + document.documentElement.lang + '"] [data-set-lang="' + document.documentElement.lang + '"]');
-				if (current) current.focus();
+				var lang = button.getAttribute('data-set-lang');
+				showLang(lang);
+				try { localStorage.setItem('lang', lang); } catch (e) {}
+				document.querySelector('.lang-block[data-lang="' + lang + '"] [data-set-lang="' + lang + '"]').focus();
 			});
 		});
 	</script>

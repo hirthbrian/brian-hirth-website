@@ -1,0 +1,343 @@
+@use "sass:color";
+
+$line-soft: color.adjust($theme-bg, $lightness: -5%);
+$line: color.adjust($theme-bg, $lightness: -8%);
+$line-dashed: color.adjust($theme-bg, $lightness: -10%);
+$line-strong: color.adjust($theme-bg, $lightness: -20%);
+$shadow-soft: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+
+// White chip used by the social icons and the CV link
+@mixin quiet-chip {
+	display: inline-flex;
+	align-items: center;
+	color: $theme-slate;
+	background: white;
+	box-shadow: $shadow-soft;
+	&:hover, &:focus {
+		color: $theme-link;
+		text-decoration: none;
+	}
+}
+
+/* ============= Header ============= */
+.resume-wrapper {
+	margin-top: 2rem;
+	margin-bottom: 2rem;
+	position: relative;
+	background: white;
+	box-shadow: $shadow-soft;
+}
+
+.resume-header {
+	border-bottom: 1px solid $line;
+	margin-bottom: 1.5rem;
+}
+
+.resume-profile-pic {
+	object-fit: cover;
+	flex-shrink: 0;
+	border: 6px solid white;
+}
+
+.resume-name {
+	letter-spacing: 0.35rem;
+	font-size: 2.25rem;
+	font-weight: 900;
+}
+
+.resume-role-title {
+	font-size: 1rem;
+	letter-spacing: 0.25rem;
+	font-weight: 500;
+}
+
+.social-list a {
+	@include quiet-chip;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	font-size: 17px;
+	border-radius: 50%;
+	&:hover, &:focus {
+		transition: all 0.4s ease-in-out;
+	}
+}
+
+.resume-cv-link {
+	@include quiet-chip;
+	height: 38px;
+	padding: 0 1rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	border-radius: 2rem;
+}
+
+/* ============= Language switch ============= */
+html[lang="fr"] .lang-block[data-lang="en"],
+html:not([lang="fr"]) .lang-block[data-lang="fr"] {
+	display: none;
+}
+
+.lang-switch {
+	position: absolute;
+	top: 1rem;
+	right: 1.25rem;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 0.8125rem;
+	color: $theme-text-light;
+
+	button {
+		background: none;
+		border: 0;
+		padding: 0.25rem 0.35rem;
+		font-weight: 500;
+		color: inherit;
+		border-radius: 0.25rem;
+		&:hover {
+			color: $theme-link;
+		}
+		&[aria-pressed="true"] {
+			font-weight: 700;
+			color: $theme-text;
+			cursor: default;
+		}
+	}
+}
+
+/* ============= Sections ============= */
+.resume-section {
+	margin-bottom: 2rem;
+}
+
+.resume-section-heading {
+	font-size: 1.125rem;
+	letter-spacing: 0.15rem;
+	font-weight: 900;
+	display: flex;
+	align-items: center;
+}
+
+.resume-section-heading-icon {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	width: 38px;
+	height: 38px;
+	padding-left: 0.15rem;
+	font-size: 1.125rem;
+	font-weight: bold;
+	color: white;
+	background: $theme-icon-bg;
+	border-radius: 50%;
+}
+
+.resume-summary-desc p:last-child {
+	margin-bottom: 0;
+}
+
+/* ============= Experience timeline ============= */
+.resume-timeline {
+	padding-left: 2.5rem;
+	&:before {
+		content: "";
+		display: inline-block;
+		position: absolute;
+		left: 13px;
+		top: 12px;
+		width: 3px;
+		height: 100%;
+		background: $line-strong;
+	}
+}
+
+.resume-timeline-item:before {
+	content: "";
+	display: inline-block;
+	position: absolute;
+	left: -30px;
+	top: 3px;
+	width: 10px;
+	height: 10px;
+	border: 2px solid $line-strong;
+	background: $line-soft;
+	border-radius: 50%;
+}
+
+.resume-position-meta {
+	font-size: 0.75rem;
+}
+
+.resume-company-name {
+	padding: 0.2rem 0.5rem;
+	font-weight: 600;
+	background: $line-soft;
+	border-radius: 0.25rem;
+}
+
+.resume-position-title {
+	font-size: 1.125rem;
+}
+
+.resume-job-summary {
+	margin-bottom: 0.5rem;
+}
+
+.resume-timeline-list {
+	padding-left: 1rem;
+	li {
+		margin-bottom: 0.5rem;
+	}
+}
+
+.resume-job-note {
+	font-size: 0.875rem;
+	font-style: italic;
+	color: $theme-text-light;
+}
+
+.resume-app-links {
+	margin-top: 0.5rem;
+	.list-inline-item:not(:last-child) {
+		margin-right: 0.35rem;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.6rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: $theme-text-secondary;
+		border: 1px solid $line-dashed;
+		border-radius: 2rem;
+		&:hover, &:focus {
+			color: $theme-link;
+			border-color: $theme-link;
+			text-decoration: none;
+		}
+	}
+}
+
+/* ============= Internships ============= */
+.resume-internship-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.25rem;
+	padding: 0.35rem 0;
+	font-size: 0.875rem;
+}
+
+.resume-internship-title {
+	font-weight: 600;
+	color: $theme-text;
+}
+
+.resume-internship-period {
+	margin-left: auto;
+	font-size: 0.75rem;
+	color: $theme-text-light;
+}
+
+/* ============= Sidebar ============= */
+.resume-skill-group {
+	margin-bottom: 0.75rem;
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.resume-skill-group-name {
+	margin-bottom: 0.4rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.1rem;
+	color: $theme-text-light;
+}
+
+.resume-skill-badge {
+	padding: 0.5rem 0.65rem;
+	margin-bottom: 0.5rem;
+	color: white;
+	background: $theme-slate;
+}
+
+.resume-projects-section {
+	font-size: 0.875rem;
+	.item {
+		margin-bottom: 1rem;
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+	.item-icon {
+		position: relative;
+		top: -1px;
+		font-size: 0.5rem;
+		vertical-align: middle;
+	}
+	.item-heading {
+		font-size: 1rem;
+		margin-bottom: 0.25rem;
+	}
+	.item-desc {
+		font-size: 0.85rem;
+		padding-left: 1rem;
+	}
+}
+
+.resume-project-stack {
+	font-size: 0.8rem;
+	color: $theme-text-light;
+}
+
+.resume-degree {
+	font-size: 0.875rem;
+	font-weight: bold;
+	color: $theme-text;
+}
+
+.resume-degree-org,
+.resume-degree-time {
+	font-size: 0.85rem;
+}
+
+.resume-lang-list li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding: 0.4rem 0;
+	font-size: 0.875rem;
+	& + li {
+		border-top: 1px dashed $line-dashed;
+	}
+}
+
+.resume-lang-name {
+	font-size: 0.875rem;
+	font-weight: bold;
+	color: $theme-text;
+}
+
+.resume-lang-level {
+	color: $theme-text-light;
+}
+
+/* ============= Desktop ============= */
+@include media-breakpoint-up(lg) {
+	.resume-wrapper {
+		max-width: 1040px;
+		margin-top: 3rem;
+		margin-bottom: 3rem;
+	}
+	.resume-sidebar {
+		position: sticky;
+		top: 2rem;
+	}
+	.resume-body .col-main {
+		border-right: 1px solid $line;
+	}
+}

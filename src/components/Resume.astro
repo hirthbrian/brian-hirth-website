@@ -1,6 +1,7 @@
 ---
 import type { ResumeData } from '../data/types';
 import AppLinks from './AppLinks.astro';
+import Section from './Section.astro';
 
 interface Props {
 	data: ResumeData;
@@ -18,7 +19,7 @@ const { data } = Astro.props;
 		</div>
 
 		<div class="d-flex flex-column flex-md-row align-items-center gap-4">
-			<img class="resume-profile-pic rounded-circle" src="/images/profile.jpg" alt={data.photoAlt} width="128" height="128">
+			<img class="resume-profile-pic rounded-circle" src="/images/profile.jpg" alt={data.name} width="128" height="128">
 
 			<div class="resume-header-text text-center text-md-start flex-grow-1">
 				<h1 class="resume-name text-uppercase mb-1">{data.name}</h1>
@@ -39,17 +40,15 @@ const { data } = Astro.props;
 	<div class="resume-body px-4 px-lg-5 pb-4 pb-lg-5">
 		<div class="row">
 			<div class="col-main col-12 col-lg-8 pe-lg-4">
-				<section class="resume-summary-section resume-section">
-					<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-person me-2"></i>{data.headings.about}</h2>
+				<Section heading={data.headings.about} icon="bi-person">
 					<div class="resume-summary-desc">
 						{data.about.map((paragraph) => <p>{paragraph}</p>)}
 					</div>
-				</section>
+				</Section>
 
 				<hr>
 
-				<section class="resume-experience-section resume-section">
-					<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-briefcase me-2"></i>{data.headings.experience}</h2>
+				<Section heading={data.headings.experience} icon="bi-briefcase">
 					<div class="resume-timeline position-relative">
 						{data.experience.map((job, i) => (
 							<article class:list={['resume-timeline-item position-relative', { 'pb-5': i < data.experience.length - 1 }]}>
@@ -71,12 +70,11 @@ const { data } = Astro.props;
 							</article>
 						))}
 					</div>
-				</section>
+				</Section>
 
 				<hr>
 
-				<section class="resume-internships-section resume-section mb-lg-0">
-					<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-mortarboard me-2"></i>{data.headings.internships}</h2>
+				<Section heading={data.headings.internships} icon="bi-mortarboard" class="mb-lg-0">
 					<ul class="list-unstyled resume-internship-list mb-0">
 						{data.internships.map((internship) => (
 							<li>
@@ -86,13 +84,12 @@ const { data } = Astro.props;
 							</li>
 						))}
 					</ul>
-				</section>
+				</Section>
 			</div>
 
 			<aside class="col-12 col-lg-4 ps-lg-4">
 				<div class="resume-sidebar">
-					<section class="resume-skills-section resume-section">
-						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-gear me-2"></i>{data.headings.techStack}</h2>
+					<Section heading={data.headings.techStack} icon="bi-gear">
 						{data.techStack.map((group) => (
 							<div class="resume-skill-group">
 								<div class="resume-skill-group-name">{group.group}</div>
@@ -101,12 +98,11 @@ const { data } = Astro.props;
 								</ul>
 							</div>
 						))}
-					</section>
+					</Section>
 
 					<hr>
 
-					<section class="resume-projects-section resume-section">
-						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-code-slash me-2"></i>{data.headings.projects}</h2>
+					<Section heading={data.headings.projects} icon="bi-code-slash" class="resume-projects-section">
 						{data.projects.map((project) => (
 							<div class="item">
 								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i>{project.name}</h3>
@@ -117,12 +113,11 @@ const { data } = Astro.props;
 								</div>
 							</div>
 						))}
-					</section>
+					</Section>
 
 					<hr>
 
-					<section class="resume-educate-section resume-section">
-						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-book me-2"></i>{data.headings.education}</h2>
+					<Section heading={data.headings.education} icon="bi-book">
 						<ul class="list-unstyled mb-0">
 							{data.education.map((entry) => (
 								<li>
@@ -132,18 +127,17 @@ const { data } = Astro.props;
 								</li>
 							))}
 						</ul>
-					</section>
+					</Section>
 
 					<hr>
 
-					<section class="resume-lang-section resume-section mb-0">
-						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-translate me-2"></i>{data.headings.languages}</h2>
+					<Section heading={data.headings.languages} icon="bi-translate" class="mb-0">
 						<ul class="list-unstyled resume-lang-list mb-0">
 							{data.languages.map((language) => (
 								<li><span class="resume-lang-name">{language.name}</span><span class="resume-lang-level">{language.level}</span></li>
 							))}
 						</ul>
-					</section>
+					</Section>
 				</div>
 			</aside>
 		</div>

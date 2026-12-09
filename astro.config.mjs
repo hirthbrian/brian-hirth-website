@@ -6,9 +6,9 @@ export default defineConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          // Bootstrap 5.3 still uses @import and old color functions.
+          // Bootstrap 5.3 can only be loaded with @import.
           quietDeps: true,
-          silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+          silenceDeprecations: ['import'],
         },
       },
     },

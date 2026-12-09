@@ -5,10 +5,9 @@ export interface AppLink {
 
 export interface ResumeData {
 	lang: 'en' | 'fr';
-	meta: { title: string; description: string };
+	meta: { description: string };
 	name: string;
 	role: string;
-	photoAlt: string;
 	languageToggleLabel: string;
 	cv: { label: string; href: string };
 	links: { label: string; icon: string; href: string }[];
