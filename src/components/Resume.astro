@@ -1,5 +1,6 @@
 ---
 import type { ResumeData } from '../data/types';
+import AppLinks from './AppLinks.astro';
 
 interface Props {
 	data: ResumeData;
@@ -65,6 +66,7 @@ const { data } = Astro.props;
 										{job.bullets.map((bullet) => <li>{bullet}</li>)}
 									</ul>
 									{job.note && <p class="resume-job-note mb-0">{job.note}</p>}
+									{job.apps && <AppLinks apps={job.apps} />}
 								</div>
 							</article>
 						))}
@@ -107,10 +109,11 @@ const { data } = Astro.props;
 						<h2 class="resume-section-heading text-uppercase py-2 py-lg-3"><i class="resume-section-heading-icon bi bi-code-slash me-2"></i>{data.headings.projects}</h2>
 						{data.projects.map((project) => (
 							<div class="item">
-								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i><a href={project.url}>{project.name}</a></h3>
+								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i>{project.name}</h3>
 								<div class="item-desc">
 									<p class="mb-1">{project.description}</p>
 									<p class="resume-project-stack mb-0">{project.stack}</p>
+									<AppLinks apps={project.apps} />
 								</div>
 							</div>
 						))}

@@ -328,3 +328,26 @@ html:not([lang="fr"]) .lang-block[data-lang="fr"] {
 	font-size: 0.8rem;
 	color: $theme-lightmode-text-color-light;
 }
+
+/* ============= Store links ============= */
+.resume-app-links {
+	margin-top: 0.5rem;
+	.list-inline-item:not(:last-child) {
+		margin-right: 0.35rem;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.6rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: $theme-lightmode-text-color-secondary;
+		border: 1px solid darken($theme-lightmode-bg, 10%);
+		@include border-radius(2rem);
+		&:hover, &:focus {
+			color: $theme-color-secondary;
+			border-color: $theme-color-secondary;
+			text-decoration: none;
+		}
+	}
+}

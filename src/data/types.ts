@@ -1,3 +1,8 @@
+export interface AppLink {
+	store: 'appStore' | 'googlePlay';
+	url: string;
+}
+
 export interface ResumeData {
 	lang: 'en' | 'fr';
 	meta: { title: string; description: string };
@@ -26,10 +31,11 @@ export interface ResumeData {
 		summary?: string;
 		bullets: string[];
 		note?: string;
+		apps?: AppLink[];
 	}[];
 	internships: { title: string; company: string; period: string }[];
 	techStack: { group: string; items: string[] }[];
-	projects: { name: string; url: string; description: string; stack: string }[];
+	projects: { name: string; description: string; stack: string; apps: AppLink[] }[];
 	education: { degree: string; school: string; period: string }[];
 	languages: { name: string; level: string }[];
 }

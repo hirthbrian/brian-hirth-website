@@ -13,9 +13,21 @@
     "href": "/CV_Brian_Hirth_FR.pdf"
   },
   "links": [
-    { "label": "GitHub", "icon": "bi-github", "href": "https://github.com/hirthbrian" },
-    { "label": "LinkedIn", "icon": "bi-linkedin", "href": "https://www.linkedin.com/in/brianohirth/" },
-    { "label": "E-mail", "icon": "bi-envelope-fill", "href": "mailto:brianhirth404@gmail.com" }
+    {
+      "label": "GitHub",
+      "icon": "bi-github",
+      "href": "https://github.com/hirthbrian"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "bi-linkedin",
+      "href": "https://www.linkedin.com/in/brianohirth/"
+    },
+    {
+      "label": "E-mail",
+      "icon": "bi-envelope-fill",
+      "href": "mailto:brianhirth404@gmail.com"
+    }
   ],
   "headings": {
     "about": "À propos",
@@ -43,7 +55,13 @@
         "Conception de la couche de données (TanStack Query, client API typé et validé avec Zod, stores Zustand) : authentification, onboarding, recherche et tri, profils des enfants et des services hospitaliers",
         "Gestion de toute la chaîne de release : builds EAS, signature et scripts de release Android, CI avec lint et vérification des types sur chaque pull request"
       ],
-      "note": "En production dans un hôpital partenaire, déploiement dans d'autres hôpitaux prévu en 2027."
+      "note": "En production dans un hôpital partenaire, déploiement dans d'autres hôpitaux prévu en 2027.",
+      "apps": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
+        }
+      ]
     },
     {
       "company": "Epsor",
@@ -87,6 +105,16 @@
         "Développement et évolution du lecteur ePub et PDF selon les retours des utilisateurs",
         "Fiabilité de l'application : dépendances et React Native à jour, 85 % de couverture de tests, optimisation de la CI/CD",
         "Conception et mise en production en autonomie d'un scanner de codes-barres ISBN, et support utilisateur sur l'application"
+      ],
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1434892958"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
+        }
       ]
     },
     {
@@ -103,31 +131,109 @@
     }
   ],
   "internships": [
-    { "title": "Stagiaire développeur .NET", "company": "Conseil de l'Europe", "period": "oct. 2015 - févr. 2016" },
-    { "title": "Stagiaire développeur", "company": "Broadcasting Center Europe", "period": "mars 2014 - août 2014" },
-    { "title": "Stagiaire développeur web", "company": "Conseil de l'Europe", "period": "juin 2012 - sept. 2012" }
+    {
+      "title": "Stagiaire développeur .NET",
+      "company": "Conseil de l'Europe",
+      "period": "oct. 2015 - févr. 2016"
+    },
+    {
+      "title": "Stagiaire développeur",
+      "company": "Broadcasting Center Europe",
+      "period": "mars 2014 - août 2014"
+    },
+    {
+      "title": "Stagiaire développeur web",
+      "company": "Conseil de l'Europe",
+      "period": "juin 2012 - sept. 2012"
+    }
   ],
   "techStack": [
-    { "group": "Mobile", "items": ["React Native", "Expo", "EAS", "iOS", "Android"] },
-    { "group": "Web", "items": ["React", "Next.js", "styled-components"] },
-    { "group": "Langages", "items": ["TypeScript", "JavaScript"] },
-    { "group": "Back-end", "items": ["Node.js", "PostgreSQL", "API REST"] },
-    { "group": "Données & état", "items": ["TanStack Query", "Zustand", "Zod"] },
-    { "group": "Tests & outillage", "items": ["Jest", "Detox", "CI/CD", "Bitrise", "Bitbucket", "Sentry", "Turborepo"] }
+    {
+      "group": "Mobile",
+      "items": [
+        "React Native",
+        "Expo",
+        "EAS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "React",
+        "Next.js",
+        "styled-components"
+      ]
+    },
+    {
+      "group": "Langages",
+      "items": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Back-end",
+      "items": [
+        "Node.js",
+        "PostgreSQL",
+        "API REST"
+      ]
+    },
+    {
+      "group": "Données & état",
+      "items": [
+        "TanStack Query",
+        "Zustand",
+        "Zod"
+      ]
+    },
+    {
+      "group": "Tests & outillage",
+      "items": [
+        "Jest",
+        "Detox",
+        "CI/CD",
+        "Bitrise",
+        "Bitbucket",
+        "Sentry",
+        "Turborepo"
+      ]
+    }
   ],
   "projects": [
     {
       "name": "Recetta",
-      "url": "https://apps.apple.com/app/id6755297512",
       "description": "Projet personnel : une application de recettes pour iOS et Android, qui fonctionne hors ligne et se synchronise avec un compte.",
-      "stack": "Stack : Expo, React Native, TypeScript, SQLite / Drizzle, API Node.js (Hono) et PostgreSQL, contrat d'API partagé en Zod, auto-hébergé avec Dokku."
+      "stack": "Stack : Expo, React Native, TypeScript, SQLite / Drizzle, API Node.js (Hono) et PostgreSQL, contrat d'API partagé en Zod, auto-hébergé avec Dokku.",
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id6755297512"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.recetta.app"
+        }
+      ]
     }
   ],
   "education": [
-    { "degree": "Master en Informatique", "school": "Epitech", "period": "2011 - 2016" }
+    {
+      "degree": "Master en Informatique",
+      "school": "Epitech",
+      "period": "2011 - 2016"
+    }
   ],
   "languages": [
-    { "name": "Français", "level": "Langue maternelle" },
-    { "name": "Anglais", "level": "Capacité professionnelle complète" }
+    {
+      "name": "Français",
+      "level": "Langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "Capacité professionnelle complète"
+    }
   ]
 }

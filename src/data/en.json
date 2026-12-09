@@ -13,9 +13,21 @@
     "href": "/CV_Brian_Hirth_EN.pdf"
   },
   "links": [
-    { "label": "GitHub", "icon": "bi-github", "href": "https://github.com/hirthbrian" },
-    { "label": "LinkedIn", "icon": "bi-linkedin", "href": "https://www.linkedin.com/in/brianohirth/" },
-    { "label": "Email", "icon": "bi-envelope-fill", "href": "mailto:brianhirth404@gmail.com" }
+    {
+      "label": "GitHub",
+      "icon": "bi-github",
+      "href": "https://github.com/hirthbrian"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "bi-linkedin",
+      "href": "https://www.linkedin.com/in/brianohirth/"
+    },
+    {
+      "label": "Email",
+      "icon": "bi-envelope-fill",
+      "href": "mailto:brianhirth404@gmail.com"
+    }
   ],
   "headings": {
     "about": "About Me",
@@ -43,7 +55,13 @@
         "Designed the data layer (TanStack Query, a typed API client validated with Zod, Zustand stores) behind authentication, onboarding, search and sort, and child and hospital department profiles",
         "Own the release pipeline: EAS builds, Android signing and release scripts, and CI with lint and type-checking on every pull request"
       ],
-      "note": "Live in a partner hospital, with more hospitals rolling out in 2027."
+      "note": "Live in a partner hospital, with more hospitals rolling out in 2027.",
+      "apps": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
+        }
+      ]
     },
     {
       "company": "Epsor",
@@ -87,6 +105,16 @@
         "Built and evolved the ePub and PDF reader based on user feedback",
         "Kept the app reliable: up-to-date dependencies and React Native, 85% test coverage, optimized CI/CD",
         "Designed and shipped an ISBN barcode scanner on my own, and handled user support for the app"
+      ],
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1434892958"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
+        }
       ]
     },
     {
@@ -103,31 +131,109 @@
     }
   ],
   "internships": [
-    { "title": ".NET Developer Intern", "company": "Council of Europe", "period": "Oct 2015 - Feb 2016" },
-    { "title": "Developer Intern", "company": "Broadcasting Center Europe", "period": "Mar 2014 - Aug 2014" },
-    { "title": "Web Developer Intern", "company": "Council of Europe", "period": "Jun 2012 - Sep 2012" }
+    {
+      "title": ".NET Developer Intern",
+      "company": "Council of Europe",
+      "period": "Oct 2015 - Feb 2016"
+    },
+    {
+      "title": "Developer Intern",
+      "company": "Broadcasting Center Europe",
+      "period": "Mar 2014 - Aug 2014"
+    },
+    {
+      "title": "Web Developer Intern",
+      "company": "Council of Europe",
+      "period": "Jun 2012 - Sep 2012"
+    }
   ],
   "techStack": [
-    { "group": "Mobile", "items": ["React Native", "Expo", "EAS", "iOS", "Android"] },
-    { "group": "Web", "items": ["React", "Next.js", "styled-components"] },
-    { "group": "Languages", "items": ["TypeScript", "JavaScript"] },
-    { "group": "Backend", "items": ["Node.js", "PostgreSQL", "REST APIs"] },
-    { "group": "Data & state", "items": ["TanStack Query", "Zustand", "Zod"] },
-    { "group": "Testing & tooling", "items": ["Jest", "Detox", "CI/CD", "Bitrise", "Bitbucket", "Sentry", "Turborepo"] }
+    {
+      "group": "Mobile",
+      "items": [
+        "React Native",
+        "Expo",
+        "EAS",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "React",
+        "Next.js",
+        "styled-components"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs"
+      ]
+    },
+    {
+      "group": "Data & state",
+      "items": [
+        "TanStack Query",
+        "Zustand",
+        "Zod"
+      ]
+    },
+    {
+      "group": "Testing & tooling",
+      "items": [
+        "Jest",
+        "Detox",
+        "CI/CD",
+        "Bitrise",
+        "Bitbucket",
+        "Sentry",
+        "Turborepo"
+      ]
+    }
   ],
   "projects": [
     {
       "name": "Recetta",
-      "url": "https://apps.apple.com/app/id6755297512",
       "description": "Personal project: a recipe app for iOS and Android that works offline and syncs with an account.",
-      "stack": "Stack: Expo, React Native, TypeScript, SQLite / Drizzle, Node.js (Hono) API and PostgreSQL, shared Zod API contract, self-hosted with Dokku."
+      "stack": "Stack: Expo, React Native, TypeScript, SQLite / Drizzle, Node.js (Hono) API and PostgreSQL, shared Zod API contract, self-hosted with Dokku.",
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id6755297512"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=com.recetta.app"
+        }
+      ]
     }
   ],
   "education": [
-    { "degree": "Master in Computer Science", "school": "Epitech", "period": "2011 - 2016" }
+    {
+      "degree": "Master in Computer Science",
+      "school": "Epitech",
+      "period": "2011 - 2016"
+    }
   ],
   "languages": [
-    { "name": "French", "level": "Native" },
-    { "name": "English", "level": "Full professional" }
+    {
+      "name": "French",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Full professional"
+    }
   ]
 }
