@@ -35,7 +35,7 @@ The site is a printed A4 CV lying on a desk: one white sheet on a cool grey grou
 - **Email button**: the only filled element on the page, navy, 6px radius.
 - **Links**: navy, 1px underline at 35% opacity, solid on hover. Icons from Bootstrap Icons (CDN) at muted grey.
 - **Bullets**: a short navy dash, not a dot.
-- **Header controls**: a moon/sun theme toggle, then EN / FR text buttons; the active language has a hairline border.
+- **Header controls**: a moon/sun theme toggle, then EN / FR links to `/` and `/fr/`; the current language has a hairline border.
 
 ## Motion
 

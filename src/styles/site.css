@@ -95,10 +95,6 @@ strong { font-weight: 600; color: var(--ink); }
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 
-/* Language toggle: both languages render, CSS shows one */
-html[lang="fr"] .lang-block[data-lang="en"],
-html:not([lang="fr"]) .lang-block[data-lang="fr"] { display: none; }
-
 /* The desk and the sheet */
 .desk { padding: clamp(0rem, 4vw, 3.5rem) clamp(0rem, 3vw, 2rem); }
 .sheet {
@@ -132,7 +128,7 @@ html:not([lang="fr"]) .lang-block[data-lang="fr"] { display: none; }
 .theme-toggle { font-size: .9rem; line-height: 1; padding: .35rem .45rem; }
 .theme-toggle .bi-sun, [data-theme="dark"] .theme-toggle .bi-moon { display: none; }
 [data-theme="dark"] .theme-toggle .bi-sun { display: inline; }
-.lang-switch button, .theme-toggle {
+.lang-switch a, .theme-toggle {
 	font: 600 .75rem/1 var(--sans);
 	letter-spacing: .08em;
 	color: var(--muted);
@@ -142,8 +138,9 @@ html:not([lang="fr"]) .lang-block[data-lang="fr"] { display: none; }
 	padding: .4rem .5rem;
 	cursor: pointer;
 }
-.lang-switch button:hover, .theme-toggle:hover { color: var(--ink); border-color: var(--rule); }
-.lang-switch button[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); cursor: default; }
+.lang-switch a:hover, .theme-toggle:hover { color: var(--ink); border-color: var(--rule); }
+.lang-switch a { display: block; text-decoration: none; }
+.lang-switch a[aria-current="page"] { color: var(--ink); border-color: var(--rule); cursor: default; }
 
 /* Two columns */
 .sheet-body {

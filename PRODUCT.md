@@ -25,14 +25,14 @@ Almost 10 years of mobile development, 6+ as Lead React Native Engineer, with ap
 
 ## Operating Context
 
-- One static page, bilingual, with an EN | FR toggle. The visitor's choice is remembered, and `?lang=fr` opens French.
+- Bilingual: English at `/`, French at `/fr/` (hreflang-linked). The EN | FR switch links between them; the choice is remembered and old `?lang=fr` links redirect to `/fr/`.
 - Visitors are often on a phone (opening a link from LinkedIn or an email) or on a desktop while comparing candidates.
 
 ## Capabilities and Constraints
 
 - Stack: Astro 7 static build, deployed as a Cloudflare Worker serving `dist/`. Node 26.
 - Content lives in `src/data/en.json` and `src/data/fr.json` (types in `src/data/types.ts`). Their source of truth is `/Users/brian/Documents/linkedin-profile/profile.md`.
-- Must stay a single page.
+- One page per language, no other routes.
 - Sections: About, Work Experience (with App Store / Google Play links), Internships, Tech Stack, Projects, Education, Languages.
 - The PDF CVs in `public/` are outdated and not maintained for now.
 

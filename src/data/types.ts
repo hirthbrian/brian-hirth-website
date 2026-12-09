@@ -5,7 +5,7 @@ export interface AppLink {
 
 export interface ResumeData {
 	lang: 'en' | 'fr';
-	meta: { description: string };
+	meta: { title: string; description: string; ogImage: string };
 	name: string;
 	role: string;
 	location: string;
