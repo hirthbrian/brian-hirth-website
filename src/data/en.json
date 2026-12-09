@@ -2,10 +2,10 @@
   "lang": "en",
   "meta": {
     "title": "Brian Hirth",
-    "description": "Brian Hirth Resume"
+    "description": "Brian Hirth, Senior React Native Engineer · Expo · TypeScript"
   },
   "name": "Brian Hirth",
-  "role": "React Native Developer",
+  "role": "Senior React Native Engineer",
   "photoAlt": "Brian Hirth",
   "languageToggleLabel": "Language",
   "cv": {
@@ -20,92 +20,107 @@
   "headings": {
     "about": "About Me",
     "experience": "Work Experience",
+    "internships": "Internships",
     "techStack": "Tech Stack",
-    "softSkills": "Soft Skills",
     "projects": "Projects",
     "education": "Education",
     "languages": "Languages"
   },
   "about": [
-    "Bonjour! I'm a React Native developer based in Strasbourg, France, with over {years} years of experience building mobile apps that are fast, functional, and user-friendly.",
-    "When I'm not coding, you'll probably find me planning my next trip, fine-tuning my coffee brewing setup, or hanging off a bouldering wall. I enjoy clean code, thoughtful design, and the occasional double espresso."
+    "I'm a mobile developer with almost 10 years of experience, including 6+ years as Lead React Native Engineer. I build iOS and Android apps with React Native, Expo and TypeScript, and I'm comfortable on the web (React, Next.js) and on the backend (Node.js, PostgreSQL).",
+    "What I care about: maintainable code, an up-to-date stack, reliable tests and stress-free releases. I also use AI-assisted development every day, with guidelines and tooling set up for each project."
   ],
   "experience": [
     {
-      "company": "Sportyma",
-      "url": "https://www.sportyma.com/",
-      "period": "2023 - Present",
-      "location": "Strasbourg, France",
-      "roles": [
-        {
-          "title": "Lead Mobile Software Engineer",
-          "bullets": [
-            "Modernized tech stack and dependencies, leading the upgrade of React Native from legacy versions to the latest, and introducing modern state management with Zustand to improve maintainability and scalability.",
-            "Designed and implemented a comprehensive end-to-end testing framework using Detox, covering critical user journeys such as authentication, event management, and social features. Integrated seamlessly with CI/CD pipelines using Bitrise and Bitbucket Pipelines for continuous delivery and reliability.",
-            "Delivered advanced features including real-time messaging, dynamic calendar and agenda management, media handling (image/video capture and processing), push notifications, and rich social networking functionalities.",
-            "Enhanced app performance through techniques like strategic code splitting, lazy loading, and optimized state/data management using React Query, memo, useCallback, and a custom repository pattern.",
-            "Led a major codebase modernization, refactoring from a legacy v2 architecture to a clean and modular v3 structure, applying Atomic Design principles to improve developer experience and code reusability."
-          ]
-        }
+      "company": "Choupidou",
+      "title": "Lead Mobile Developer (Volunteer)",
+      "period": "Aug 2025 - Present",
+      "location": "Strasbourg · Remote",
+      "summary": "Choupidou is a non-profit mobile app that lets hospital staff send short videos and photos of hospitalized children to their families. I lead the development of the iOS and Android app.",
+      "bullets": [
+        "Started the app, migrated it from the React Native CLI to Expo and Expo Router, and keep it on the latest stack (Expo SDK 57, React Native 0.85, strict TypeScript)",
+        "Built in-app photo and video capture and playback with react-native-vision-camera, with screenshot prevention to protect sensitive media in a medical context",
+        "Designed the data layer (TanStack Query, a typed API client validated with Zod, Zustand stores) behind authentication, onboarding, search and sort, and child and hospital department profiles",
+        "Own the release pipeline: EAS builds, Android signing and release scripts, and CI with lint and type-checking on every pull request"
+      ],
+      "note": "Live in a partner hospital, with more hospitals rolling out in 2027."
+    },
+    {
+      "company": "Epsor",
+      "title": "Frontend Developer (Web & Mobile)",
+      "period": "Apr 2026 - Nov 2026",
+      "location": "Paris · Remote",
+      "summary": "Epsor is a French employee savings and retirement platform. I built features for its Next.js web app and its React Native (Expo) mobile app, which share one codebase in a Turborepo monorepo.",
+      "bullets": [
+        "Built the fund switching flow end to end on web and mobile: fund selection, allocation, summary and confirmation",
+        "Built the financial advice flow: scenario-based introduction, risk indicator (SRI) acknowledgement step, mobile navigation and analytics tracking",
+        "Set up iOS Universal Links and Android App Links, from technical spec to implementation",
+        "Upgraded the platform to Expo 57 and TypeScript 6",
+        "Wrote per-package AGENTS.md guidelines and an agent skill for writing tests, to support AI-assisted development",
+        "Standardized import aliases across the monorepo and fixed dependency vulnerabilities"
       ]
+    },
+    {
+      "company": "Sportyma",
+      "title": "Lead Mobile Developer (React Native)",
+      "period": "May 2023 - Aug 2025",
+      "location": "Strasbourg · On-site",
+      "summary": "Led the mobile app of a social sports platform (5,000 users, 4.5+ rating) in a team of 3 developers, shipping a release every two weeks.",
+      "bullets": [
+        "Modernized the stack: upgraded React Native from a legacy version to the latest, and introduced Zustand for state management",
+        "Set up end-to-end testing with Detox on critical journeys (authentication, event management, social features), running in CI/CD with Bitrise and Bitbucket Pipelines",
+        "Built real-time messaging, calendar and agenda, photo/video capture and processing, push notifications and social features",
+        "Improved performance with lazy loading, code splitting, React Query data management and memoization (memo, useCallback)"
+      ],
+      "note": "Sportyma closed down in 2025."
     },
     {
       "company": "Perlego",
       "url": "https://www.perlego.com/",
-      "period": "2019 - 2023",
-      "location": "London, UK & Kitchener, Canada",
-      "roles": [
-        {
-          "title": "Lead Mobile Software Engineer",
-          "bullets": [
-            "Spearheaded the launch of the app's first version on app stores, followed by a year of leading the team in releasing new features and updates.",
-            "Over time, refactored and migrated the codebase to modern React standards, including styled-components, TypeScript, and hooks.",
-            "Played a key role in releasing the ePub and PDF reader, continuously enhancing user-requested features.",
-            "Ensured the app's reliability by maintaining updated dependencies, upgrading React Native, achieving 85% test coverage, and optimizing the CI/CD pipeline.",
-            "Independently developed and released a book ISBN scanner feature for the app. Additionally, provided user support and addressed reported issues to enhance user experience."
-          ]
-        },
-        {
-          "title": "Senior Mobile Software Engineer (Remote)",
-          "bullets": [
-            "Relocated to Canada while continuing to work remotely with Perlego, focusing on enhancing the PDF reader functionality for their mobile app."
-          ]
-        }
+      "title": "Lead Mobile Developer (React Native)",
+      "period": "Jan 2019 - Mar 2023",
+      "location": "London · Hybrid",
+      "summary": "Perlego is a digital library of academic and professional books. Led the iOS and Android app (20,000 users, 4+ rating) in a team of 6 developers, shipping a release every two weeks.",
+      "bullets": [
+        "Launched the app on the App Store and Google Play, then led new features and updates for 4 years",
+        "Refactored and migrated the codebase to modern React: TypeScript, hooks, styled-components",
+        "Built and evolved the ePub and PDF reader based on user feedback",
+        "Kept the app reliable: up-to-date dependencies and React Native, 85% test coverage, optimized CI/CD",
+        "Designed and shipped an ISBN barcode scanner on my own, and handled user support for the app"
       ]
     },
     {
       "company": "FrenchFounders",
       "url": "https://www.frenchfounders.com",
-      "period": "2016 - 2019",
-      "location": "New York, US",
-      "roles": [
-        {
-          "title": "Full Stack Developer",
-          "bullets": [
-            "Managed the maintenance and enhancement of the company's web platform built in Symfony, introducing new modules and design updates to improve functionality and user experience.",
-            "Migrated email templates to MJML, training the marketing team to leverage the framework for more effective campaigns.",
-            "Contributed to the iOS app development in Objective-C before transitioning the company app to React Native, streamlining the codebase for better efficiency.",
-            "Supervised an intern in developing a dynamic event map for the company. Dedicated the final year and a half to working full-time as a React Native developer, driving forward mobile app innovation."
-          ]
-        }
+      "title": "Full Stack & React Native Developer",
+      "period": "May 2016 - Oct 2018",
+      "location": "New York",
+      "bullets": [
+        "Maintained and extended the Symfony web platform with new modules and design updates",
+        "Migrated email templates to MJML and trained the marketing team to use them",
+        "Worked on the iOS app in Objective-C, then moved the app to React Native"
       ]
     }
   ],
-  "techStack": [
-    { "group": "Mobile", "items": ["React Native"] },
-    { "group": "Languages", "items": ["TypeScript", "Python"] }
+  "internships": [
+    { "title": ".NET Developer Intern", "company": "Council of Europe", "period": "Oct 2015 - Feb 2016" },
+    { "title": "Developer Intern", "company": "Broadcasting Center Europe", "period": "Mar 2014 - Aug 2014" },
+    { "title": "Web Developer Intern", "company": "Council of Europe", "period": "Jun 2012 - Sep 2012" }
   ],
-  "softSkills": ["Leadership", "Project Management", "Knowledge sharing", "Autonomy"],
+  "techStack": [
+    { "group": "Mobile", "items": ["React Native", "Expo", "EAS", "iOS", "Android"] },
+    { "group": "Web", "items": ["React", "Next.js", "styled-components"] },
+    { "group": "Languages", "items": ["TypeScript", "JavaScript"] },
+    { "group": "Backend", "items": ["Node.js", "PostgreSQL", "REST APIs"] },
+    { "group": "Data & state", "items": ["TanStack Query", "Zustand", "Zod"] },
+    { "group": "Testing & tooling", "items": ["Jest", "Detox", "CI/CD", "Bitrise", "Bitbucket", "Sentry", "Turborepo"] }
+  ],
   "projects": [
     {
-      "name": "Manga Reader",
-      "url": "https://github.com/hirthbrian/MangaReader",
-      "description": "A React Native app for browsing information and reading manga using the MangaDex API."
-    },
-    {
-      "name": "Video Game Backlog",
-      "url": "https://github.com/hirthbrian/Backloggd",
-      "description": "A React Native app based on Backloggd, designed to help users track their gaming status: backlog, playing, and finished."
+      "name": "Recetta",
+      "url": "https://apps.apple.com/app/id6755297512",
+      "description": "Personal project: a recipe app for iOS and Android that works offline and syncs with an account.",
+      "stack": "Stack: Expo, React Native, TypeScript, SQLite / Drizzle, Node.js (Hono) API and PostgreSQL, shared Zod API contract, self-hosted with Dokku."
     }
   ],
   "education": [
@@ -113,6 +128,6 @@
   ],
   "languages": [
     { "name": "French", "level": "Native" },
-    { "name": "English", "level": "Bilingual" }
+    { "name": "English", "level": "Full professional" }
   ]
 }

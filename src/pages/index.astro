@@ -1,9 +1,12 @@
 ---
 import Resume from '../components/Resume.astro';
-import en from '../data/en.json';
-import fr from '../data/fr.json';
+import enJson from '../data/en.json';
+import frJson from '../data/fr.json';
+import type { ResumeData } from '../data/types';
 import '../styles/shine.scss';
 
+const en = enJson as ResumeData;
+const fr = frJson as ResumeData;
 const meta = { en: en.meta, fr: fr.meta };
 ---
 
@@ -38,9 +41,6 @@ const meta = { en: en.meta, fr: fr.meta };
 	</main>
 
 	<script is:inline define:vars={{ meta }}>
-		var years = new Date().getFullYear() - 2016;
-		document.querySelectorAll('.years-experience').forEach(function (el) { el.textContent = years; });
-
 		function setLang(lang) {
 			document.documentElement.lang = lang;
 			document.title = meta[lang].title;

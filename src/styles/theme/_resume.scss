@@ -288,3 +288,43 @@ html:not([lang="fr"]) .lang-block[data-lang="fr"] {
 		}
 	}
 }
+
+/* ============= Job details, internships, projects ============= */
+.resume-summary-desc p:last-child {
+	margin-bottom: 0;
+}
+
+.resume-job-summary {
+	margin-bottom: 0.5rem;
+}
+
+.resume-job-note {
+	font-size: 0.875rem;
+	font-style: italic;
+	color: $theme-lightmode-text-color-light;
+}
+
+.resume-internship-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.25rem;
+	padding: 0.35rem 0;
+	font-size: 0.875rem;
+}
+
+.resume-internship-title {
+	font-weight: 600;
+	color: $theme-lightmode-text-color-primary;
+}
+
+.resume-internship-period {
+	margin-left: auto;
+	font-size: 0.75rem;
+	color: $theme-lightmode-text-color-light;
+}
+
+.resume-project-stack {
+	font-size: 0.8rem;
+	color: $theme-lightmode-text-color-light;
+}
