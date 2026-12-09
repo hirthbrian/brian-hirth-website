@@ -34,10 +34,11 @@ export interface ResumeData {
 		bullets: string[];
 		note?: string;
 		apps?: AppLink[];
+		logo?: string;
 	}[];
-	internships: { title: string; company: string; period: string }[];
+	internships: { title: string; company: string; period: string; logo?: string }[];
 	techStack: { group: string; items: string[] }[];
-	projects: { name: string; description: string; stack: string; apps: AppLink[] }[];
-	education: { degree: string; school: string; period: string }[];
+	projects: { name: string; description: string; stack: string; apps: AppLink[]; logo?: string }[];
+	education: { degree: string; school: string; period: string; logo?: string }[];
 	languages: { name: string; level: string }[];
 }

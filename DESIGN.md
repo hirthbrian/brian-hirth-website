@@ -34,6 +34,7 @@ The site is a printed A4 CV lying on a desk: one white sheet on a cool grey grou
 
 - **Email button**: the only filled element on the page, navy, 6px radius.
 - **Links**: navy, 1px underline at 35% opacity, solid on hover. Icons from Bootstrap Icons (CDN) at muted grey.
+- **Logos**: companies, projects, internships and school get a small app-icon tile in full colour (2.5rem beside jobs and projects, 1.5rem in lists), on white with a hairline ring so light logos keep an edge in dark mode. No logo → a lettered tile in muted grey. Sources in `public/logos/SOURCES.md`.
 - **Bullets**: a short navy dash, not a dot.
 - **Header controls**: a moon/sun theme toggle, then EN / FR links to `/` and `/fr/`; the current language has a hairline border.
 

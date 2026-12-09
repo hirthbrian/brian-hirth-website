@@ -193,7 +193,7 @@ strong { font-weight: 600; color: var(--ink); }
 .stack dt { color: var(--ink); font-weight: 600; font-size: .8125rem; }
 .stack dd { color: var(--text); line-height: 1.45; }
 .plain { display: flex; flex-direction: column; gap: .6rem; font-size: .9375rem; }
-.side .plain li { display: flex; flex-direction: column; line-height: 1.4; }
+.side .plain li:not(.with-logo) { display: flex; flex-direction: column; line-height: 1.4; }
 
 /* Reading text */
 .prose { font: 400 1.0625rem/1.6 var(--serif); color: var(--text); max-width: 68ch; }
@@ -214,8 +214,19 @@ strong { font-weight: 600; color: var(--ink); }
 
 .app-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .9rem; font-size: .875rem; font-weight: 500; }
 
+/* Logos: small app-icon tiles beside each entry */
+.entry { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; }
+.logo { flex: none; display: block; width: 2.5rem; height: 2.5rem; border-radius: .625rem; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
+.logo-sm { width: 1.5rem; height: 1.5rem; border-radius: .375rem; }
+.logo-letter { display: grid; place-items: center; background: var(--muted); color: var(--paper); font: 700 1.125rem/1 var(--sans); box-shadow: none; }
+.logo-sm.logo-letter { font-size: .75rem; }
+.with-logo { display: flex; align-items: flex-start; gap: .625rem; }
+.with-logo > span { display: flex; flex-direction: column; line-height: 1.4; }
+.internships .with-logo { align-items: center; }
+.internships .with-logo > span { display: inline; }
+
 /* Internships */
-.internships li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.internships li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 
 /* Phones: one column, the sheet goes edge to edge */
 @media (max-width: 47.99rem) {

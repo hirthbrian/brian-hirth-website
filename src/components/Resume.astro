@@ -1,6 +1,7 @@
 ---
 import type { ResumeData } from '../data/types';
 import AppLinks from './AppLinks.astro';
+import Logo from './Logo.astro';
 import Section from './Section.astro';
 
 interface Props {
@@ -67,9 +68,12 @@ const otherLinks = data.links.filter((link) => link !== email);
 			<Section heading={data.headings.education}>
 				<ul class="plain">
 					{data.education.map((entry) => (
-						<li>
-							<strong>{entry.degree}</strong>
-							<span class="muted">{entry.school} · <span class="num">{entry.period}</span></span>
+						<li class="with-logo">
+							<Logo src={entry.logo} name={entry.school} size="sm" />
+							<span>
+								<strong>{entry.degree}</strong>
+								<span class="muted">{entry.school} · <span class="num">{entry.period}</span></span>
+							</span>
 						</li>
 					))}
 				</ul>
@@ -86,7 +90,9 @@ const otherLinks = data.links.filter((link) => link !== email);
 			<Section heading={data.headings.experience}>
 				<ol class="jobs">
 					{data.experience.map((job) => (
-						<li class="job">
+						<li class="job entry">
+							<Logo src={job.logo} name={job.company} />
+							<div>
 							<div class="job-head">
 								<h3>{job.title}</h3>
 								<span class="num period">{job.period}</span>
@@ -103,6 +109,7 @@ const otherLinks = data.links.filter((link) => link !== email);
 								{job.note && <p class="note">{job.note}</p>}
 							</div>
 							{job.apps && <AppLinks apps={job.apps} />}
+							</div>
 						</li>
 					))}
 				</ol>
@@ -110,13 +117,16 @@ const otherLinks = data.links.filter((link) => link !== email);
 
 			<Section heading={data.headings.projects}>
 				{data.projects.map((project) => (
-					<div class="job">
+					<div class="job entry">
+						<Logo src={project.logo} name={project.name} />
+						<div>
 						<div class="job-head"><h3>{project.name}</h3></div>
 						<div class="prose">
 							<p>{project.description}</p>
 							<p class="muted">{project.stack}</p>
 						</div>
 						<AppLinks apps={project.apps} />
+						</div>
 					</div>
 				))}
 			</Section>
@@ -125,7 +135,7 @@ const otherLinks = data.links.filter((link) => link !== email);
 				<ul class="plain internships">
 					{data.internships.map((internship) => (
 						<li>
-							<span><strong>{internship.title}</strong> <span class="muted">· {internship.company}</span></span>
+							<span class="with-logo"><Logo src={internship.logo} name={internship.company} size="sm" /><span><strong>{internship.title}</strong> <span class="muted">· {internship.company}</span></span></span>
 							<span class="num period">{internship.period}</span>
 						</li>
 					))}

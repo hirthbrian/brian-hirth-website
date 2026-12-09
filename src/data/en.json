@@ -59,7 +59,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
         }
-      ]
+      ],
+      "logo": "/logos/choupidou.png"
     },
     {
       "company": "Epsor",
@@ -84,7 +85,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=fr.epsor"
         }
-      ]
+      ],
+      "logo": "/logos/epsor.jpg"
     },
     {
       "company": "Sportyma",
@@ -98,7 +100,8 @@
         "Built real-time messaging, calendar and agenda, photo/video capture and processing, push notifications and social features",
         "Improved performance with lazy loading, code splitting, React Query data management and memoization (memo, useCallback)"
       ],
-      "note": "Sportyma closed down in 2025."
+      "note": "Sportyma closed down in 2025.",
+      "logo": "/logos/sportyma.jpg"
     },
     {
       "company": "Perlego",
@@ -123,7 +126,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
         }
-      ]
+      ],
+      "logo": "/logos/perlego.jpg"
     },
     {
       "company": "FrenchFounders",
@@ -135,24 +139,28 @@
         "Maintained and extended the Symfony web platform with new modules and design updates",
         "Migrated email templates to MJML and trained the marketing team to use them",
         "Worked on the iOS app in Objective-C, then moved the app to React Native"
-      ]
+      ],
+      "logo": "/logos/frenchfounders.png"
     }
   ],
   "internships": [
     {
       "title": ".NET Developer Intern",
       "company": "Council of Europe",
-      "period": "Oct 2015 - Feb 2016"
+      "period": "Oct 2015 - Feb 2016",
+      "logo": "/logos/coe.svg"
     },
     {
       "title": "Developer Intern",
       "company": "Broadcasting Center Europe",
-      "period": "Mar 2014 - Aug 2014"
+      "period": "Mar 2014 - Aug 2014",
+      "logo": "/logos/bce.png"
     },
     {
       "title": "Web Developer Intern",
       "company": "Council of Europe",
-      "period": "Jun 2012 - Sep 2012"
+      "period": "Jun 2012 - Sep 2012",
+      "logo": "/logos/coe.svg"
     }
   ],
   "techStack": [
@@ -224,14 +232,16 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.recetta.app"
         }
-      ]
+      ],
+      "logo": "/logos/recetta.jpg"
     }
   ],
   "education": [
     {
       "degree": "Master in Computer Science",
       "school": "Epitech",
-      "period": "2011 - 2016"
+      "period": "2011 - 2016",
+      "logo": "/logos/epitech.png"
     }
   ],
   "languages": [

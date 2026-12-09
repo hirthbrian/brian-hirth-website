@@ -59,7 +59,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.choupidou.soignant"
         }
-      ]
+      ],
+      "logo": "/logos/choupidou.png"
     },
     {
       "company": "Epsor",
@@ -84,7 +85,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=fr.epsor"
         }
-      ]
+      ],
+      "logo": "/logos/epsor.jpg"
     },
     {
       "company": "Sportyma",
@@ -98,7 +100,8 @@
         "Développement de la messagerie temps réel, de l'agenda et du calendrier, de la capture et du traitement photo/vidéo, des notifications push et des fonctionnalités sociales",
         "Amélioration des performances : lazy loading, découpage du code, gestion des données avec React Query, mémoïsation (memo, useCallback)"
       ],
-      "note": "Sportyma a cessé son activité en 2025."
+      "note": "Sportyma a cessé son activité en 2025.",
+      "logo": "/logos/sportyma.jpg"
     },
     {
       "company": "Perlego",
@@ -123,7 +126,8 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.perlego.app"
         }
-      ]
+      ],
+      "logo": "/logos/perlego.jpg"
     },
     {
       "company": "FrenchFounders",
@@ -135,24 +139,28 @@
         "Maintenance et évolution de la plateforme web Symfony : nouveaux modules et refonte graphique",
         "Migration des templates d'e-mails vers MJML et formation de l'équipe marketing à leur utilisation",
         "Développement de l'application iOS en Objective-C, puis migration de l'application vers React Native"
-      ]
+      ],
+      "logo": "/logos/frenchfounders.png"
     }
   ],
   "internships": [
     {
       "title": "Stagiaire développeur .NET",
       "company": "Conseil de l'Europe",
-      "period": "oct. 2015 - févr. 2016"
+      "period": "oct. 2015 - févr. 2016",
+      "logo": "/logos/coe.svg"
     },
     {
       "title": "Stagiaire développeur",
       "company": "Broadcasting Center Europe",
-      "period": "mars 2014 - août 2014"
+      "period": "mars 2014 - août 2014",
+      "logo": "/logos/bce.png"
     },
     {
       "title": "Stagiaire développeur web",
       "company": "Conseil de l'Europe",
-      "period": "juin 2012 - sept. 2012"
+      "period": "juin 2012 - sept. 2012",
+      "logo": "/logos/coe.svg"
     }
   ],
   "techStack": [
@@ -224,14 +232,16 @@
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=com.recetta.app"
         }
-      ]
+      ],
+      "logo": "/logos/recetta.jpg"
     }
   ],
   "education": [
     {
       "degree": "Master en Informatique",
       "school": "Epitech",
-      "period": "2011 - 2016"
+      "period": "2011 - 2016",
+      "logo": "/logos/epitech.png"
     }
   ],
   "languages": [
