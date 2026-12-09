@@ -11,6 +11,7 @@ export interface ResumeData {
 	location: string;
 	contactLabel: string;
 	languageToggleLabel: string;
+	themeToggleLabel: string;
 	cv: { label: string; href: string };
 	links: { label: string; icon: string; href: string }[];
 	headings: {

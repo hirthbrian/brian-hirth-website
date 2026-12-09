@@ -14,6 +14,8 @@ The site is a printed A4 CV lying on a desk: one white sheet on a cool grey grou
 | `--muted` | `#5f666d` | dates, locations, secondary lines |
 | `--rule` | `#d5d8dc` | hairlines between sections and jobs |
 
+**Dark theme** (`:root[data-theme="dark"]`): the same sheet under a desk lamp. Desk `#0e1319`, paper `#18202a`, ink `#e4eaf1`, text `#c3cbd4`, muted `#8e98a3`, rules `#2e3946`. The Email button turns pale with dark text. The theme starts from the system setting and the moon/sun toggle saves the choice. Print always uses the light colours.
+
 ## Type
 
 - **Hanken Grotesk** (variable, self-hosted in `public/fonts`): name (700, -0.03em), headings, UI, sidebar.
@@ -33,7 +35,7 @@ The site is a printed A4 CV lying on a desk: one white sheet on a cool grey grou
 - **Email button**: the only filled element on the page, navy, 6px radius.
 - **Links**: navy, 1px underline at 35% opacity, solid on hover. Icons from Bootstrap Icons (CDN) at muted grey.
 - **Bullets**: a short navy dash, not a dot.
-- **Language switch**: EN / FR text buttons; the active one has a hairline border.
+- **Header controls**: a moon/sun theme toggle, then EN / FR text buttons; the active language has a hairline border.
 
 ## Motion
 

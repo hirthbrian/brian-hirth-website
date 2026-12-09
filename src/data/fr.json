@@ -8,16 +8,12 @@
   "location": "Strasbourg, France",
   "contactLabel": "Me contacter",
   "languageToggleLabel": "Langue",
+  "themeToggleLabel": "Mode sombre",
   "cv": {
     "label": "Télécharger le CV",
     "href": "/CV_Brian_Hirth_FR.pdf"
   },
   "links": [
-    {
-      "label": "GitHub",
-      "icon": "bi-github",
-      "href": "https://github.com/hirthbrian"
-    },
     {
       "label": "LinkedIn",
       "icon": "bi-linkedin",

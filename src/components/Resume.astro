@@ -15,9 +15,14 @@ const otherLinks = data.links.filter((link) => link !== email);
 <article class="sheet">
 	<header class="sheet-head">
 		<h1 class="name">{data.name}</h1>
-		<div class="lang-switch" role="group" aria-label={data.languageToggleLabel}>
-			<button type="button" data-set-lang="en" aria-pressed={data.lang === 'en' ? 'true' : 'false'} lang="en">EN</button>
-			<button type="button" data-set-lang="fr" aria-pressed={data.lang === 'fr' ? 'true' : 'false'} lang="fr">FR</button>
+		<div class="head-controls">
+			<button type="button" class="theme-toggle" data-toggle-theme aria-pressed="false" aria-label={data.themeToggleLabel} title={data.themeToggleLabel}>
+				<i class="bi bi-moon" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i>
+			</button>
+			<div class="lang-switch" role="group" aria-label={data.languageToggleLabel}>
+				<button type="button" data-set-lang="en" aria-pressed={data.lang === 'en' ? 'true' : 'false'} lang="en">EN</button>
+				<button type="button" data-set-lang="fr" aria-pressed={data.lang === 'fr' ? 'true' : 'false'} lang="fr">FR</button>
+			</div>
 		</div>
 	</header>
 

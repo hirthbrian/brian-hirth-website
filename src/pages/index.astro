@@ -20,12 +20,17 @@ const descriptions = { en: en.meta.description, fr: fr.meta.description };
 	<meta name="author" content="Brian Hirth">
 	<link rel="icon" href="/favicon.ico">
 
-	<!-- Pick the language before first paint: ?lang= wins, then the saved choice, else English. -->
+	<!-- Pick the language and theme before first paint. Language: ?lang= wins, then the saved choice, else English. -->
 	<script is:inline>
 		(function () {
 			var lang = new URLSearchParams(location.search).get('lang');
 			try { lang = lang || localStorage.getItem('lang'); } catch (e) {}
 			document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+			// Theme: the saved choice, else the system setting.
+			var theme;
+			try { theme = localStorage.getItem('theme'); } catch (e) {}
+			if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			document.documentElement.dataset.theme = theme;
 		})();
 	</script>
 
@@ -53,6 +58,22 @@ const descriptions = { en: en.meta.description, fr: fr.meta.description };
 				showLang(lang);
 				try { localStorage.setItem('lang', lang); } catch (e) {}
 				document.querySelector('.lang-block[data-lang="' + lang + '"] [data-set-lang="' + lang + '"]').focus();
+			});
+		});
+
+		function showTheme(theme) {
+			document.documentElement.dataset.theme = theme;
+			document.querySelectorAll('[data-toggle-theme]').forEach(function (button) {
+				button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+			});
+		}
+
+		showTheme(document.documentElement.dataset.theme);
+		document.querySelectorAll('[data-toggle-theme]').forEach(function (button) {
+			button.addEventListener('click', function () {
+				var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+				showTheme(theme);
+				try { localStorage.setItem('theme', theme); } catch (e) {}
 			});
 		});
 	</script>
