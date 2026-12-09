@@ -76,6 +76,16 @@
         "Montée de version de la plateforme vers Expo 57 et TypeScript 6",
         "Rédaction de consignes AGENTS.md par package et d'un skill d'agent dédié à l'écriture de tests, pour encadrer le développement assisté par IA",
         "Harmonisation des alias d'import dans le monorepo et correction des vulnérabilités des dépendances"
+      ],
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1629379462"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=fr.epsor"
+        }
       ]
     },
     {

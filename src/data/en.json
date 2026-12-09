@@ -76,6 +76,16 @@
         "Upgraded the platform to Expo 57 and TypeScript 6",
         "Wrote per-package AGENTS.md guidelines and an agent skill for writing tests, to support AI-assisted development",
         "Standardized import aliases across the monorepo and fixed dependency vulnerabilities"
+      ],
+      "apps": [
+        {
+          "store": "appStore",
+          "url": "https://apps.apple.com/app/id1629379462"
+        },
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=fr.epsor"
+        }
       ]
     },
     {
