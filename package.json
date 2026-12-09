@@ -10,5 +10,8 @@
   "dependencies": {
     "astro": "^5.18.2",
     "sass": "^1.109.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
   }
 }
