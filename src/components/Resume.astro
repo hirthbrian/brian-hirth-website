@@ -8,138 +8,124 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const email = data.links.find((link) => link.href.startsWith('mailto:'));
+const otherLinks = data.links.filter((link) => link !== email);
 ---
 
-<div class="resume-wrapper mx-auto rounded-3">
-	<header class="resume-header position-relative px-4 px-lg-5 pt-5 pb-4">
+<article class="sheet">
+	<header class="sheet-head">
+		<h1 class="name">{data.name}</h1>
 		<div class="lang-switch" role="group" aria-label={data.languageToggleLabel}>
 			<button type="button" data-set-lang="en" aria-pressed={data.lang === 'en' ? 'true' : 'false'} lang="en">EN</button>
-			<span aria-hidden="true">|</span>
 			<button type="button" data-set-lang="fr" aria-pressed={data.lang === 'fr' ? 'true' : 'false'} lang="fr">FR</button>
-		</div>
-
-		<div class="d-flex flex-column flex-md-row align-items-center gap-4">
-			<img class="resume-profile-pic rounded-circle" src="/images/profile.jpg" alt={data.name} width="128" height="128">
-
-			<div class="resume-header-text text-center text-md-start flex-grow-1">
-				<h1 class="resume-name text-uppercase mb-1">{data.name}</h1>
-				<div class="resume-role-title text-uppercase">{data.role}</div>
-
-				<div class="resume-links d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2 mt-3">
-					<ul class="social-list list-inline mb-0">
-						{data.links.map((link) => (
-							<li class="list-inline-item me-1"><a href={link.href} aria-label={link.label}><i class={`bi ${link.icon}`}></i></a></li>
-						))}
-					</ul>
-					<a class="resume-cv-link" href={data.cv.href}><i class="bi bi-file-earmark-arrow-down me-1"></i>{data.cv.label}</a>
-				</div>
-			</div>
 		</div>
 	</header>
 
-	<div class="resume-body px-4 px-lg-5 pb-4 pb-lg-5">
-		<div class="row">
-			<div class="col-main col-12 col-lg-8 pe-lg-4">
-				<Section heading={data.headings.about} icon="bi-person">
-					<div class="resume-summary-desc">
-						{data.about.map((paragraph) => <p>{paragraph}</p>)}
-					</div>
-				</Section>
-
-				<hr>
-
-				<Section heading={data.headings.experience} icon="bi-briefcase">
-					<div class="resume-timeline position-relative">
-						{data.experience.map((job, i) => (
-							<article class:list={['resume-timeline-item position-relative', { 'pb-5': i < data.experience.length - 1 }]}>
-								<div class="resume-timeline-item-header mb-2">
-									<div class="resume-position-meta d-flex justify-content-between gap-2 mb-1">
-										<div class="resume-position-time">{job.period} | {job.location}</div>
-										<div class="resume-company-name">{job.url ? <a href={job.url}>{job.company}</a> : job.company}</div>
-									</div>
-									<h3 class="resume-position-title mb-1">{job.title}</h3>
-								</div>
-								<div class="resume-timeline-item-desc">
-									{job.summary && <p class="resume-job-summary">{job.summary}</p>}
-									<ul class="resume-timeline-list">
-										{job.bullets.map((bullet) => <li>{bullet}</li>)}
-									</ul>
-									{job.note && <p class="resume-job-note mb-0">{job.note}</p>}
-									{job.apps && <AppLinks apps={job.apps} />}
-								</div>
-							</article>
-						))}
-					</div>
-				</Section>
-
-				<hr>
-
-				<Section heading={data.headings.internships} icon="bi-mortarboard" class="mb-lg-0">
-					<ul class="list-unstyled resume-internship-list mb-0">
-						{data.internships.map((internship) => (
-							<li>
-								<span class="resume-internship-title">{internship.title}</span>
-								<span class="resume-internship-company"> · {internship.company}</span>
-								<span class="resume-internship-period">{internship.period}</span>
-							</li>
-						))}
-					</ul>
-				</Section>
+	<div class="sheet-body">
+		<aside class="side">
+			<div class="identity">
+				<img class="photo" src="/images/profile.jpg" alt={data.name} width="132" height="132">
+				<div>
+					<p class="role">{data.role}</p>
+					<p class="location">{data.location}</p>
+				</div>
 			</div>
 
-			<aside class="col-12 col-lg-4 ps-lg-4">
-				<div class="resume-sidebar">
-					<Section heading={data.headings.techStack} icon="bi-gear">
-						{data.techStack.map((group) => (
-							<div class="resume-skill-group">
-								<div class="resume-skill-group-name">{group.group}</div>
-								<ul class="list-inline mb-0">
-									{group.items.map((item) => <li class="list-inline-item"><span class="badge resume-skill-badge">{item}</span></li>)}
-								</ul>
-							</div>
-						))}
-					</Section>
+			{email && <a class="contact" href={email.href}><i class="bi bi-envelope" aria-hidden="true"></i>{data.contactLabel}</a>}
 
-					<hr>
+			<ul class="side-links">
+				{otherLinks.map((link) => (
+					<li><a href={link.href}><i class={`bi ${link.icon}`} aria-hidden="true"></i>{link.label}</a></li>
+				))}
+				<li><a href={data.cv.href}><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>{data.cv.label}</a></li>
+			</ul>
 
-					<Section heading={data.headings.projects} icon="bi-code-slash" class="resume-projects-section">
-						{data.projects.map((project) => (
-							<div class="item">
-								<h3 class="item-heading"><i class="item-icon bi bi-square-fill me-2"></i>{project.name}</h3>
-								<div class="item-desc">
-									<p class="mb-1">{project.description}</p>
-									<p class="resume-project-stack mb-0">{project.stack}</p>
-									<AppLinks apps={project.apps} />
-								</div>
-							</div>
-						))}
-					</Section>
+			<Section heading={data.headings.techStack}>
+				<dl class="stack">
+					{data.techStack.map((group) => (
+						<div>
+							<dt>{group.group}</dt>
+							<dd>{group.items.join(' · ')}</dd>
+						</div>
+					))}
+				</dl>
+			</Section>
 
-					<hr>
+			<Section heading={data.headings.languages}>
+				<ul class="plain">
+					{data.languages.map((language) => (
+						<li><strong>{language.name}</strong> <span class="muted">{language.level}</span></li>
+					))}
+				</ul>
+			</Section>
 
-					<Section heading={data.headings.education} icon="bi-book">
-						<ul class="list-unstyled mb-0">
-							{data.education.map((entry) => (
-								<li>
-									<div class="resume-degree">{entry.degree}</div>
-									<div class="resume-degree-org">{entry.school}</div>
-									<div class="resume-degree-time">{entry.period}</div>
-								</li>
-							))}
-						</ul>
-					</Section>
+			<Section heading={data.headings.education}>
+				<ul class="plain">
+					{data.education.map((entry) => (
+						<li>
+							<strong>{entry.degree}</strong>
+							<span class="muted">{entry.school} · <span class="num">{entry.period}</span></span>
+						</li>
+					))}
+				</ul>
+			</Section>
+		</aside>
 
-					<hr>
-
-					<Section heading={data.headings.languages} icon="bi-translate" class="mb-0">
-						<ul class="list-unstyled resume-lang-list mb-0">
-							{data.languages.map((language) => (
-								<li><span class="resume-lang-name">{language.name}</span><span class="resume-lang-level">{language.level}</span></li>
-							))}
-						</ul>
-					</Section>
+		<div class="main">
+			<Section heading={data.headings.about}>
+				<div class="prose">
+					{data.about.map((paragraph) => <p>{paragraph}</p>)}
 				</div>
-			</aside>
+			</Section>
+
+			<Section heading={data.headings.experience}>
+				<ol class="jobs">
+					{data.experience.map((job) => (
+						<li class="job">
+							<div class="job-head">
+								<h3>{job.title}</h3>
+								<span class="num period">{job.period}</span>
+							</div>
+							<p class="job-where">
+								{job.url ? <a href={job.url}>{job.company}</a> : job.company}
+								<span class="muted"> · {job.location}</span>
+							</p>
+							<div class="prose">
+								{job.summary && <p>{job.summary}</p>}
+								<ul>
+									{job.bullets.map((bullet) => <li>{bullet}</li>)}
+								</ul>
+								{job.note && <p class="note">{job.note}</p>}
+							</div>
+							{job.apps && <AppLinks apps={job.apps} />}
+						</li>
+					))}
+				</ol>
+			</Section>
+
+			<Section heading={data.headings.projects}>
+				{data.projects.map((project) => (
+					<div class="job">
+						<div class="job-head"><h3>{project.name}</h3></div>
+						<div class="prose">
+							<p>{project.description}</p>
+							<p class="muted">{project.stack}</p>
+						</div>
+						<AppLinks apps={project.apps} />
+					</div>
+				))}
+			</Section>
+
+			<Section heading={data.headings.internships}>
+				<ul class="plain internships">
+					{data.internships.map((internship) => (
+						<li>
+							<span><strong>{internship.title}</strong> <span class="muted">· {internship.company}</span></span>
+							<span class="num period">{internship.period}</span>
+						</li>
+					))}
+				</ul>
+			</Section>
 		</div>
 	</div>
-</div>
+</article>

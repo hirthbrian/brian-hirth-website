@@ -3,7 +3,7 @@ import Resume from '../components/Resume.astro';
 import enJson from '../data/en.json';
 import frJson from '../data/fr.json';
 import type { ResumeData } from '../data/types';
-import '../styles/shine.scss';
+import '../styles/site.css';
 
 const en = enJson as ResumeData;
 const fr = frJson as ResumeData;
@@ -29,13 +29,13 @@ const descriptions = { en: en.meta.description, fr: fr.meta.description };
 		})();
 	</script>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+	<link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body>
-	<main class="container-fluid px-3 px-md-4">
+	<main class="desk">
 		<div class="lang-block" data-lang="en" lang="en"><Resume data={en} /></div>
 		<div class="lang-block" data-lang="fr" lang="fr"><Resume data={fr} /></div>
 	</main>

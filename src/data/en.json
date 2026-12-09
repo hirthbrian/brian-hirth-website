@@ -5,6 +5,8 @@
   },
   "name": "Brian Hirth",
   "role": "Senior React Native Engineer",
+  "location": "Strasbourg, France",
+  "contactLabel": "Email me",
   "languageToggleLabel": "Language",
   "cv": {
     "label": "Download CV",

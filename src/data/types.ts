@@ -8,6 +8,8 @@ export interface ResumeData {
 	meta: { description: string };
 	name: string;
 	role: string;
+	location: string;
+	contactLabel: string;
 	languageToggleLabel: string;
 	cv: { label: string; href: string };
 	links: { label: string; icon: string; href: string }[];
